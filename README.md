@@ -1,1 +1,34 @@
-# hsk1-pictures
+# HSK 1 in pictures
+
+An illustrated app for learning the HSK 1 Chinese characters. Every character starts as a picture: 人 is a person striding along, 木 is a tree. Pictures snap together into new characters (女 + 子 = 好), and a guided path of 18 short levels leads from the first 32 pictures to all 149 HSK 1 words.
+
+- **Path:** each level has about ten learning cards, then a short check quiz. Pass with 80% to open the next level; get every answer right for three stars.
+- **Browse:** every picture, picture sum and word stays open to explore, with tone-coloured pinyin, stroke-order animation and tracing.
+- **Practise:** mixed quizzes, either across all of HSK 1 or only the levels you've finished.
+
+## Use it on your phone
+
+Open the app's GitHub Pages address, then:
+
+- **iPhone or iPad:** in Safari, tap Share, then **Add to Home Screen**.
+- **Android:** in Chrome, open the menu and tap **Install app** (or **Add to Home screen**).
+
+It then opens full screen from its own icon and works offline: the fonts, stroke data and scripts are all in this repository, and a service worker keeps them on the device. Progress is saved on the device only.
+
+## What's here
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The whole app: pictures, word list, levels and code |
+| `chars.json` | Stroke and outline data for the 213 characters used |
+| `hanzi-writer.min.js` | Stroke-order animation and tracing (Hanzi Writer 3.7.3) |
+| `sw.js` | Service worker that keeps the app available offline |
+| `manifest.webmanifest`, `icons/` | What phones need to install it |
+| `fonts/` | Noto Sans SC (a subset), Fredoka and Nunito Sans |
+| `LICENSES.txt` | Licences for the fonts, stroke data and Hanzi Writer |
+
+There is no build step: the files are served as they are. When any file changes, update the cache name in `sw.js` so installed copies pick up the new version.
+
+## Credits
+
+Characters are drawn in Noto Sans SC. Stroke order and tracing use handwriting data from the Make Me a Hanzi project (Arphic Public License) with Hanzi Writer (MIT). Headings use Fredoka and body text Nunito Sans (SIL Open Font License). Full texts are in `LICENSES.txt`. The pictures, stories and app code were written for this app.
