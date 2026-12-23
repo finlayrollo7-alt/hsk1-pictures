@@ -1,7 +1,8 @@
 HSK 1 in pictures: third-party parts and their licences
 =======================================================
 
-The pictures, stories, word list and app code were written for this app.
+The 32 character pictures, the layout of the word pictures, the stories, word list and app code
+were written for this app.
 The parts below come from other projects and keep their own licences.
 
 1. Hanzi Writer 3.7.3 (hanzi-writer.min.js): stroke-order animation and tracing. MIT licence, text below.
@@ -12,6 +13,8 @@ The parts below come from other projects and keep their own licences.
    SIL Open Font License 1.1 (the same licence text as in section 4).
 4. Fredoka (fonts/fredoka-*): SIL Open Font License 1.1, text below.
 5. Nunito Sans (fonts/nunito-sans-*): SIL Open Font License 1.1, text below.
+6. Fluent Emoji (the shapes under "sym" in pics.json, used to build the word pictures), from
+   https://github.com/microsoft/fluentui-emoji. MIT licence, text below.
 
 -------------------------------------------------------------------------------
 1. Hanzi Writer
@@ -291,3 +294,28 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-------------------------------------------------------------------------------
+6. Fluent Emoji
+-------------------------------------------------------------------------------
+MIT License
+
+Copyright (c) Microsoft Corporation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE

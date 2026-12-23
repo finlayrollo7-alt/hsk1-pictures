@@ -169,7 +169,9 @@ h3.sm{font-size:17px;margin:22px 0 10px;color:var(--mut)}
 #wcount{white-space:nowrap}
 #q{min-height:44px;font-size:16px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:min(100%,300px)}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.wc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px 14px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;text-align:left}
+.wc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:0 0 14px;overflow:hidden;border-radius:18px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;text-align:left}
+.wc>span{margin-inline:14px}
+.wc>.scn{width:100%;margin:0 0 8px;border-radius:0}
 .wc .zh{font-size:32px;line-height:1.25}
 .wc .py{font-weight:800}
 .wc .en{font-size:14px;color:var(--mut);line-height:1.3}
@@ -194,7 +196,7 @@ h3.sm{font-size:17px;margin:22px 0 10px;color:var(--mut)}
 .opt.no{background:var(--red);border-color:var(--red);color:#fff}
 .opt:disabled{cursor:default}
 .opt:disabled:not(.ok):not(.no){opacity:.55}
-.fb{min-height:28px;font-size:17px;margin:16px 0 0}
+.fb{scroll-margin-bottom:110px;min-height:28px;font-size:17px;margin:16px 0 0}
 .fb .bigpy{font-size:32px;margin:4px 0}
 .score{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1.5px solid var(--line)}
 .score div{font-size:14px;color:var(--mut)}
@@ -257,8 +259,9 @@ footer p{max-width:80ch;margin:0 0 12px}
 .pop p{margin:0 0 10px}
 .pv{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .pv span{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 8px;border-radius:12px;background:var(--paper);font-size:21px}
-.pv .pvp{width:44px;padding:0;overflow:hidden}
-.pv .pvp svg{width:100%;height:100%}
+.pv .pvs{display:block;width:72px;height:auto;padding:0 0 3px;overflow:hidden;text-align:center;font-size:19px;line-height:1.45}
+.pv .pvs .scn{padding:0;min-width:0;border-radius:0}
+.pv .pvs b{font-weight:500}
 
 /* ----- lesson ----- */
 body.focus>header,body.focus>footer{display:none}
@@ -292,7 +295,30 @@ body.focus>header,body.focus>footer{display:none}
 .qres svg{width:100%;height:100%}
 .qres.got{border-color:transparent;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{0%{transform:scale(.4);opacity:0}}
-.wst{display:flex;align-items:center;justify-content:center;gap:3cqw}
+.scn{display:block;width:100%;height:auto;aspect-ratio:4/3;overflow:hidden;border-radius:inherit}
+.scn.sq{display:grid;place-items:center}
+.scn.sq svg{display:block;width:auto;height:100%;aspect-ratio:1}
+.stage .scn,.qp>.scn{height:auto;border-radius:0}
+.lst.wcs,.qp.qps{aspect-ratio:auto}
+.wcs.w .wbox{display:grid;place-items:center}
+.wcs .wbox svg{height:auto;aspect-ratio:1}
+.qps .qen{padding:14px 18px 18px;font-size:clamp(22px,8cqw,32px)}
+.qrr{display:flex;align-items:center;justify-content:center;gap:4cqw}
+.qsum .qrr .scn{width:46cqw;border-radius:5cqw;animation:pop .5s cubic-bezier(.3,1.6,.5,1) .12s backwards}
+.qrr.on .qres{width:36cqw}
+.rvw{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;margin-top:8px}
+.rvw .scn{border-radius:14px}
+.rvw p,.rvw .bigpy{margin:0}
+.pics .opt{padding:0}
+.pics .opt .scn{border-radius:14px}
+.pics .opt .k{left:7px;top:7px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1d1a17}
+.pics .opt.ok{box-shadow:0 0 0 5px var(--yel)}
+.pics .opt.no{box-shadow:0 0 0 5px var(--red)}
+.eqm{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;align-items:center;margin:12px 0 10px}
+.eqm .scn{border-radius:14px}
+.eqm p{margin:0}
+.wspot>div>.scn{max-width:380px;border-radius:24px;margin-bottom:8px}
+.wst{display:flex;align-items:center;justify-content:center;gap:3cqw;padding:3cqw 3cqw 5cqw}
 .wch{display:flex;flex-direction:column;align-items:center;line-height:1.08}
 .wch .zh{font-size:var(--fs)}
 .wch .py{font-weight:800;font-size:calc(var(--fs)*.22);margin-top:2cqw}
@@ -339,14 +365,19 @@ body.focus>header,body.focus>footer{display:none}
 .pside{grid-column:1;grid-row:1;position:static}
 .path{grid-column:1;grid-row:2}
 .pside:not(.fresh) .how{display:none}
-.lesson .stagecol,.lesson .qp{max-width:min(100%,320px)}
+.lesson .stagecol{max-width:min(100%,320px)}
+.lesson .qp{max-width:min(100%,232px)}
+.lesson .qzh{font-size:44cqw}
+.lesson .qzh.sm{font-size:27cqw}
+.lesson .qp.qps{max-width:min(100%,290px)}
+.rvw{grid-template-columns:112px minmax(0,1fr)}
 .lnav .btn{min-width:0}
 .lnav .btn.pri{min-width:0;flex:1}
 .nb{width:88px;height:88px}
 .tabs{gap:0}
-.tabs a{padding:12px 13px 13px;font-size:16px}
+.tabs a{padding:12px clamp(6px,2.5vw,13px) 13px;font-size:clamp(14px,4vw,16px)}
 }
-@media (prefers-reduced-motion:reduce){.ill,#toast,.eq,.rvx,.lprog i{transition:none}.nb.cur::before,.qres.got,.bigstars .on{animation:none}.confetti{display:none}}
+@media (prefers-reduced-motion:reduce){.ill,#toast,.eq,.rvx,.lprog i{transition:none}.nb.cur::before,.qres.got,.qsum .qrr .scn,.bigstars .on{animation:none}.confetti{display:none}}
 </style>
 </head>
 <body>
@@ -445,7 +476,7 @@ body.focus>header,body.focus>footer{display:none}
 </main>
 
 <footer class="wrap">
-  <p>Characters are drawn in Noto Sans SC (SIL Open Font License). Stroke order and tracing use handwriting data from the Make Me a Hanzi project (Arphic Public License) with Hanzi Writer. The pictures are drawn for this page. Fonts: Fredoka and Nunito Sans (SIL Open Font License). Full licence texts are in LICENSES.txt. Listening uses your device's own Chinese voice, if it has one. Your progress, levels and stars are saved in this browser only.</p>
+  <p>Characters are drawn in Noto Sans SC (SIL Open Font License). Stroke order and tracing use handwriting data from the Make Me a Hanzi project (Arphic Public License) with Hanzi Writer. The 32 character pictures are drawn for this page. The word pictures are built from Microsoft’s Fluent Emoji (MIT License). Fonts: Fredoka and Nunito Sans (SIL Open Font License). Full licence texts are in LICENSES.txt. Listening uses your device's own Chinese voice, if it has one. Your progress, levels and stars are saved in this browser only.</p>
   <button class="btn" id="reset">Reset my progress</button>
 </footer>
 <div id="toast" role="status"></div>
@@ -983,13 +1014,13 @@ const UNITS=[
  ['Sun, moon and time','Days, hours, weeks and the weather.'],
  ['Nature and food','Trees, fields, water and fire.'],
  ['Home and heart','Home, getting around, and how you feel.'],
- ['Words by sight','The rest of HSK 1: words to learn by their look and sound.']];
+ ['Words by sight','The rest of HSK 1, each with a picture of what it means.']];
 const UC=['#c8321f','#2f63d6','#a85400','#1f7a42','#b8235a','#6741d9'];
 const LEVELS=[
  ['big',0,'Big and small','Meet a person, then make them big and small.','人大小','太少','我 你 不 很 什么'],
  ['family',0,'Family','Women and children, and your first picture sums.','女子儿','好他她','儿子 女儿 爸爸 小姐 谁'],
  ['mum',0,'Mum and the horse','A horse lends its sound to mum. A door makes people plural.','马门','妈们','妈妈 我们 呢 谢谢 再见'],
- ['count',1,'Counting','Count from one to ten on your fingers.','手','','一 二 三 四 五 六 七 八 九 十'],
+ ['count',1,'Counting','Count from one panda to ten stars.','手','','一 二 三 四 五 六 七 八 九 十'],
  ['mouth',1,'Mouth and eye','Eat, drink, listen, look, and ask a question.','口目','回吃和看吗','喝 听 叫 看见'],
  ['many',1,'How many? How old?','Dusk on the mountain, a small table, and how to ask how many.','夕几山','名岁','多 多少 个 些 块 钱'],
  ['sun',2,'Sun and moon','Two lights in the sky, and the days they make.','日月','明朋天','今天 明天 朋友 是 有 的'],
@@ -1001,9 +1032,9 @@ const LEVELS=[
  ['roof',4,'Under the roof','Home, names, clothes and school.','宀衣','字家住','名字 衣服 学校 漂亮 不客气'],
  ['out',4,'Out and about','Taxis, planes and places to go.','车','','出租车 飞机 中国 北京 医院 商店 买 开'],
  ['heart',4,'Heart and mind','Think, love, like and sleep.','心','想睡','睡觉 喜欢 爱 高兴 怎么 怎么样 认识'],
- ['this',5,'This and that','Point at things: this, that, in front, behind.','','','这 那 哪 哪儿 前面 后面 东西 书 狗 猫 都','这'],
- ['school',5,'At school','Teachers and classmates, reading and writing.','','','老师 同学 学习 说 读 写 会 能 工作 做','学'],
- ['phone',5,'On the phone','Screens, calls, and saying sorry.','','','电脑 电视 电影 打电话 喂 请 对不起 没关系 了','电']
+ ['this',5,'This and that','Point at things: this, that, in front, behind.','','','这 那 哪 哪儿 前面 后面 东西 书 狗 猫 都','狗'],
+ ['school',5,'At school','Teachers and classmates, reading and writing.','','','老师 同学 学习 说 读 写 会 能 工作 做','老师'],
+ ['phone',5,'On the phone','Screens, calls, and saying sorry.','','','电脑 电视 电影 打电话 喂 请 对不起 没关系 了','电视']
 ].map(([id,u,t,d,p,c,w,th])=>({id,u,t,d,th:th||p[0]||c[0],
  items:[...p].map(k=>({t:'p',k})).concat([...c].map(k=>({t:'c',k})),w.split(' ').filter(Boolean).map(k=>({t:'w',k})))}));
 
@@ -1055,6 +1086,19 @@ const probe=document.createElement('i');probe.hidden=true;document.body.append(p
 const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
 function mkW(el,c,size,o={}){if(!window.HanziWriter||!D[c])return null;el.innerHTML='';
  try{return HanziWriter.create(el,c,Object.assign({width:size,height:size,padding:Math.round(size*.04),showOutline:true,showCharacter:false,strokeColor:col('--ink'),outlineColor:col('--line'),drawingColor:col('--p1'),highlightColor:'#ffc23c',strokeAnimationSpeed:1.2,delayBetweenStrokes:160,drawingWidth:Math.max(12,Math.round(size/26)),charDataLoader:(ch,ok)=>{const d=D[ch];ok({strokes:d.strokes,medians:d.medians,radStrokes:d.radStrokes})}},o))}catch(e){return null}}
+
+/* ---------- word pictures: one small scene per word and picture sum ---------- */
+let PX={sc:{},as:{}};
+const scB=k=>PX.sc[k]||PX.sc[PX.as[k]]||'';
+const scn=(k,lab)=>scB(k)?`<svg class="scn" viewBox="0 0 400 300" ${lab?`role="img" aria-label="Picture: ${esc(lab)}"`:'aria-hidden="true"'}>${scB(k)}</svg>`:k in BI?`<span class="scn sq">${ill(k)}</span>`:'';
+/* words whose picture is clear enough to be the whole question, and pairs too alike to offer together */
+const CONC=new Set('一 二 三 四 五 六 七 八 九 十 儿子 女儿 谢谢 再见 喝 听 看 吃 钱 上午 中午 下午 分钟 星期 下雨 学生 医生 茶 菜 杯子 桌子 椅子 坐 米饭 水果 苹果 饭店 热 冷 家 衣服 学校 飞机 中国 北京 医院 商店 睡觉 高兴 爱 书 狗 猫 老师 写 电脑 电视 电影'.split(' '));
+const NEAR=['水果 苹果','吃 菜','米饭 饭店','学生 老师 学校','医生 医院','看 书','书 写','喝 茶','饭店 商店','电视 电影 电脑'].map(x=>x.split(' '));
+const conP=(arr,k)=>arr.filter(x=>CONC.has(x)&&scB(x)&&x.length===k.length&&!NEAR.some(g=>g.includes(x)&&g.includes(k)));
+const revH=(k,py,en)=>`<div${k&&scn(k)?` class="rvw">${scn(k)}`:'>'}<div><p class="bigpy">${py}</p>${en?`<p>${en}</p>`:''}</div></div>`;
+async function loadPics(){try{const r=await fetch('pics.json');if(!r.ok)throw new Error(r.status);const j=await r.json();
+ document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(j.sym).map(([n,b])=>`<symbol id="e-${n}" viewBox="0 0 32 32">${b}</symbol>`).join('')}</svg>`);PX=j}
+ catch(e){console.error('Word pictures did not load',e)}}
 
 /* ---------- sound ---------- */
 let voices=[];const lv=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};lv();try{speechSynthesis.addEventListener('voiceschanged',lv)}catch(e){}
@@ -1132,7 +1176,7 @@ function renderCombine(){
  $('#eqs').innerHTML=COMBOS.map((q,i)=>{const parts=q.p.map(([b,alt],j)=>{const isB=b in BI;
    return `<figure class="pt" style="--pc:${PC[j]}">${isB?`<button class="tile" data-pic="${b}" aria-label="See the picture for ${b}">${ill(b)}</button>`:`<span class="tile">${glyph(b,PC[j])}</span>`}<figcaption><span class="zh" style="color:${PC[j]}">${alt||b}</span><br>${esc(G[b]?.[1]||'')}</figcaption></figure>`}).join('<span class="op" aria-hidden="true">+</span>');
   const g=G[q.r];
-  return `<article class="eq" id="eq-${i}"><div class="er">${parts}<span class="op" aria-hidden="true">=</span><figure class="rs"><button class="tile" data-say="${q.r}" aria-label="Listen to ${q.r}">${glyph(q.r,[...q.m].map(d=>PC[+d]))}</button><figcaption><span class="py">${pyH(g[0])}</span><br>${esc(g[1])}</figcaption></figure></div><p>${q.s}</p></article>`}).join('');
+  return `<article class="eq" id="eq-${i}"><div class="er">${parts}<span class="op" aria-hidden="true">=</span><figure class="rs"><button class="tile" data-say="${q.r}" aria-label="Listen to ${q.r}">${glyph(q.r,[...q.m].map(d=>PC[+d]))}</button><figcaption><span class="py">${pyH(g[0])}</span><br>${esc(g[1])}</figcaption></figure></div><div class="eqm">${scn(q.r)}<p>${q.s}</p></div></article>`}).join('');
  $('#fams').innerHTML=FAM.map(([r,n,d,cs,from],i)=>`<article class="fam" id="fam-${i}"><span class="ft">${glyph(r,'var(--p0)')}</span><div><h3><span class="zh">${r}</span> ${n}</h3><p>${d}</p><div class="chips">${[...cs].map(chip).join('')}</div>${from?`<p><button class="lk" data-pic="${from}">From the picture ${from} ${IC.next}</button></p>`:''}</div></article>`).join('')}
 $('#v-combine').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.pic)goPic(t.dataset.pic);else if(t.dataset.say)say(t.dataset.say);else if(t.dataset.ch)goWord(t.dataset.ch)});
@@ -1142,7 +1186,7 @@ function goCombo(i,fam){show('combine');const el=$(fam?'#fam-'+i:'#eq-'+i);if(!e
 /* ----- Words ----- */
 function renderWords(){
  $('#topics').innerHTML=[['all','All']].concat(Object.entries(TOP)).map(([k,l])=>`<button class="chip" data-t="${k}" aria-pressed="${S.topic===k}">${l}</button>`).join('');
- $('#wgrid').innerHTML=WORDS.map((w,i)=>`<button class="wc" data-w="${i}"><span class="zh">${w[0]}</span><span class="py">${pyH(w[1])}</span><span class="en">${esc(w[2])}</span><i class="tk">${IC.ok}</i></button>`).join('');
+ $('#wgrid').innerHTML=WORDS.map((w,i)=>`<button class="wc" data-w="${i}">${scn(w[0])}<span class="zh">${w[0]}</span><span class="py">${pyH(w[1])}</span><span class="en">${esc(w[2])}</span><i class="tk">${IC.ok}</i></button>`).join('');
  filt()}
 function filt(){const q=norm(S.qs.trim());let n=0;
  $$('.wc').forEach(b=>{const w=WORDS[b.dataset.w];const hay=norm(w[0]+' '+w[1]+' '+w[1].replace(/ /g,'')+' '+w[2]);
@@ -1152,7 +1196,7 @@ const links=c=>{let s='';if(c in BI)s+=`<button class="lk" data-pic="${c}">See t
  if(c in CI)s+=`<button class="lk" data-combo="${CI[c]}">How it’s built ${IC.next}</button>`;
  const f=FAM.findIndex(f=>f[3].includes(c));if(f>=0)s+=`<button class="lk" data-fam="${f}">The ${FAM[f][0]} family ${IC.next}</button>`;return s};
 function selWord(i,scroll){S.w=i;const w=WORDS[i],syl=w[1].split(' ');
- $('#wspot').innerHTML=`<div><p class="wzh">${w[0]}</p><p class="bigpy">${pyH(w[1])}</p><h2 class="en">${esc(w[2])}</h2><p class="mut">${TOP[w[3]]} · word ${i+1} of ${WORDS.length} · level ${LV[w[0]]+1}</p>
+ $('#wspot').innerHTML=`<div>${scn(w[0],w[2])}<p class="wzh">${w[0]}</p><p class="bigpy">${pyH(w[1])}</p><h2 class="en">${esc(w[2])}</h2><p class="mut">${TOP[w[3]]} · word ${i+1} of ${WORDS.length} · level ${LV[w[0]]+1}</p>
  <div class="acts"><button class="btn pri" data-act="say">${IC.say} Listen</button><button class="btn" data-act="anim">${IC.play} Stroke order</button><button class="btn" data-act="know" data-k="${w[0]}" aria-pressed="${known(w[0])}">${IC.ok} I know this</button></div></div>
  <div><h3 class="sm" style="margin-top:6px">Character by character</h3><div class="bd">${[...w[0]].map((c,j)=>`<div class="bc"><button class="bt" data-j="${j}" aria-label="Stroke order for ${c}">${glyph(c)}<span class="wbx"></span></button><div><p class="py">${pyH(syl[j]||G[c][0])}</p><p><b>${esc(G[c]?.[1]||'')}</b></p><p>${links(c)}</p></div></div>`).join('')}</div></div>`;
  $$('.wc').forEach(c=>c.setAttribute('aria-current',+c.dataset.w===i));if(scroll)top($('#wspot'))}
@@ -1172,6 +1216,7 @@ $('#wspot').addEventListener('click',e=>{const t=e.target.closest('button');if(!
 
 /* ----- Practise ----- */
 const MODES=[['mix','Mixed'],['pic','Picture → meaning'],['char','Character → meaning'],['word','Meaning → characters'],['py','Characters → pinyin'],['write','Write it']];
+const conC=()=>[...CONC].filter(scB);
 let Q=null,QW=null,last='';const SC={r:0,t:0,s:0,best:0};
 let poolWarn=0;
 const PL=(arr,k,set='keys')=>{if(S.pool!=='mine')return arr;const M=mine(),r=arr.filter(x=>M[set].has(k(x)));if(r.length>=4)return r;
@@ -1184,11 +1229,13 @@ const opts=(all,ans,mean=x=>x)=>shuffle([ans,...shuffle([...new Set(all)].filter
 /* distractors from what the learner has met so far, topped up from everything */
 const optsP=(pref,all,ans,mean=x=>x)=>{let d=shuffle([...new Set(pref)].filter(x=>okD(x,ans,mean))).slice(0,3);
  if(d.length<3)d=d.concat(shuffle([...new Set(all)].filter(x=>okD(x,ans,mean)&&!d.includes(x))).slice(0,3-d.length));return shuffle([ans,...d])};
+const enP=w=>`<div class="qp${scB(w[0])||w[0] in BI?' qps':''}">${scn(w[0])}<p class="qen">${esc(w[2])}</p></div>`;
 function newQ(){QW=null;const m=S.mode==='mix'?pick(['pic','char','word','py','pic']):S.mode;let q;
- if(m==='pic'){const b=pw(PL(BLOCKS,b=>b.c),b=>b.c);q={m,key:b.c,ans:b.en,opts:opts(BLOCKS.map(x=>x.en),b.en),say:b.c==='宀'||b.c==='艹'?b.py:b.c,prompt:`<div class="qp">${ill(b.c)}</div>`,ask:'What does this picture mean?',rev:`<p class="bigpy"><span class="zh" style="color:var(--ink)">${b.c}</span> ${pyH(b.py)}</p><p>${b.s}</p>`}}
- else if(m==='char'){const c=pw(PL(CHL,x=>x,'chars'),x=>x);q={m,key:c,ans:G[c][1],opts:opts(CHL.map(x=>G[x][1]),G[c][1]),say:c,prompt:`<div class="qp"><p class="qzh zh">${c}</p></div>`,ask:'What does this character mean?',rev:`<p class="bigpy">${pyH(G[c][0])}</p>`}}
- else if(m==='word'){const w=pw(PL(WORDS,x=>x[0]),x=>x[0]);const same=WORDS.filter(x=>x[0].length===w[0].length).map(x=>x[0]);q={m,key:w[0],ans:w[0],zh:1,opts:opts(same.length>3?same:WORDS.map(x=>x[0]),w[0],k=>wrd(k)[2]),say:w[0],prompt:`<div class="qp"><p class="qen">${esc(w[2])}</p></div>`,ask:'Which characters mean this?',rev:`<p class="bigpy">${pyH(w[1])}</p>`}}
- else if(m==='py'){const w=pw(PL(WORDS,x=>x[0]),x=>x[0]);const n=w[1].split(' ').length;q={m,key:w[0],ans:w[1],py:1,opts:opts(WORDS.filter(x=>x[1].split(' ').length===n).map(x=>x[1]),w[1]),say:w[0],prompt:`<div class="qp"><p class="qzh zh${w[0].length>2?' sm':''}">${w[0]}</p></div>`,ask:'How do you say it?',rev:`<p><b>${esc(w[2])}</b></p>`}}
+ if(m==='pic'){const k=pw(PL([...BLOCKS.map(b=>b.c),...conC()],x=>x),x=>x),b=blk(k);if(!b){const w=wrd(k);q={m,key:k,ans:w[2],opts:opts(conP([...CONC],k).map(x=>wrd(x)[2]),w[2]),say:k,prompt:`<div class="qp qps">${scn(k,w[2])}</div>`,ask:'What does this picture mean?',rev:`<p class="bigpy"><span class="zh" style="color:var(--ink)">${k}</span> ${pyH(w[1])}</p>`}}
+  else q={m,key:b.c,ans:b.en,opts:opts(BLOCKS.map(x=>x.en),b.en),say:b.c==='宀'||b.c==='艹'?b.py:b.c,prompt:`<div class="qp">${ill(b.c)}</div>`,ask:'What does this picture mean?',rev:`<p class="bigpy"><span class="zh" style="color:var(--ink)">${b.c}</span> ${pyH(b.py)}</p><p>${b.s}</p>`}}
+ else if(m==='char'){const c=pw(PL(CHL,x=>x,'chars'),x=>x);q={m,key:c,ans:G[c][1],opts:opts(CHL.map(x=>G[x][1]),G[c][1]),say:c,prompt:`<div class="qp"><p class="qzh zh">${c}</p></div>`,ask:'What does this character mean?',rev:revH(c in BI?'':c,pyH(G[c][0]))}}
+ else if(m==='word'){const w=pw(PL(WORDS,x=>x[0]),x=>x[0]);const same=WORDS.filter(x=>x[0].length===w[0].length).map(x=>x[0]);q={m,key:w[0],ans:w[0],zh:1,opts:opts(same.length>3?same:WORDS.map(x=>x[0]),w[0],k=>wrd(k)[2]),say:w[0],prompt:enP(w),ask:'Which characters mean this?',rev:`<p class="bigpy">${pyH(w[1])}</p>`}}
+ else if(m==='py'){const w=pw(PL(WORDS,x=>x[0]),x=>x[0]);const n=w[1].split(' ').length;q={m,key:w[0],ans:w[1],py:1,opts:opts(WORDS.filter(x=>x[1].split(' ').length===n).map(x=>x[1]),w[1]),say:w[0],prompt:`<div class="qp"><p class="qzh zh${w[0].length>2?' sm':''}">${w[0]}</p></div>`,ask:'How do you say it?',rev:revH(w[0],pyH(w[1]),esc(w[2]))}}
  else{const items=BLOCKS.filter(b=>!'宀艹'.includes(b.c)).map(b=>[b.c,b.py,b.en]).concat(WORDS.filter(w=>w[0].length===1&&!(w[0] in BI)).map(w=>[w[0],w[1],w[2]]));const it=pw(PL(items,x=>x[0],'chars'),x=>x[0]);q={m:'write',key:it[0],c:it[0],py:it[1],en:it[2],say:it[0]}}
  Q=q;renderQ()}
 function renderQ(){const q=Q,el=$('#qcard');
@@ -1237,10 +1284,10 @@ function mine(){const keys=new Set,chars=new Set;LEVELS.forEach((L,i)=>{if(done(
 const STAR='M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z';
 const starSV=(on,cl)=>`<svg viewBox="0 0 24 24" aria-hidden="true"${cl?` class="${cl}"`:''}><path d="${STAR}" fill="${on?'var(--yel)':'var(--line)'}" stroke="${on?'#d99a00':'none'}" stroke-width=".8" stroke-linejoin="round"/></svg>`;
 const starsH=r=>r.x?`<span class="skip">Skipped</span>`:`<span class="stars" role="img" aria-label="${r.s} of 3 stars">${[1,2,3].map(k=>starSV(k<=r.s)).join('')}</span>`;
-const thumb=L=>L.th in BI?ill(L.th):`<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="var(--paper)"/><g transform="translate(102 102) scale(.8)">${strokes(L.th,UC[L.u])}</g></svg>`;
+const thumb=L=>L.th in BI?ill(L.th):scB(L.th)?`<svg viewBox="50 0 300 300" aria-hidden="true">${scB(L.th)}</svg>`:`<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="var(--paper)"/><g transform="translate(102 102) scale(.8)">${strokes(L.th[0],UC[L.u])}</g></svg>`;
 const cnt=L=>{const n=t=>L.items.filter(x=>x.t===t).length,a=[],p=n('p'),c=n('c'),w=n('w');
  if(p)a.push(`${p} picture${p>1?'s':''}`);if(c)a.push(`${c} picture sum${c>1?'s':''}`);if(w)a.push(`${w} word${w>1?'s':''}`);return a.join(' · ')};
-const pvH=L=>L.items.map(it=>it.t==='p'?`<span class="pvp" title="${esc(meanOf(it.k))}">${ill(it.k)}</span>`:`<span class="zh" title="${esc(meanOf(it.k))}">${it.k}</span>`).join('');
+const pvH=L=>L.items.map(it=>`<span class="pvs" title="${esc(meanOf(it.k))}">${it.t==='p'?`<span class="scn sq">${ill(it.k)}</span>`:scn(it.k)}<b class="zh">${it.k}</b></span>`).join('');
 
 /* ----- the path map ----- */
 let pathDirty=1,popI=-1;
@@ -1285,7 +1332,8 @@ function shell(){$('#lsn').innerHTML=`<div class="lbar"><button class="ib" data-
 function setMeta(meta,pr){$('#lsn .lmeta span').textContent=meta;const b=$('#lsn .lprog');b.setAttribute('aria-valuenow',Math.round(pr*100));$('i',b).style.width=pr*100+'%'}
 function startLesson(i,ph,test){LS={i,ph:'learn',st:0,on:0,test:!!test||!isOpen(i)};if(ph==='quiz')initCheck();S.lv=i;shell();show('lesson');renderLesson();scrollTo(0,0)}
 function leaveLesson(){LS=null;S.lv=-1;S.ph='';show('path')}
-const sumH=(c,on)=>`<div class="qsum"><div class="qsr${c.p.length>2?' n3':''}">${c.p.map(([b,alt],j)=>`<span class="qst" style="--pc:${PC[j]}"><span class="qti">${b in BI?ill(b):glyph(b,PC[j])}</span><span class="zh">${alt||b}</span></span>`).join('<i>+</i>')}</div><div class="qres${on?' got':''}">${on?glyph(c.r,[...c.m].map(d=>PC[+d])):'<b>?</b>'}</div></div>`;
+const sumH=(c,on)=>`<div class="qsum"><div class="qsr${c.p.length>2?' n3':''}">${c.p.map(([b,alt],j)=>`<span class="qst" style="--pc:${PC[j]}"><span class="qti">${b in BI?ill(b):glyph(b,PC[j])}</span><span class="zh">${alt||b}</span></span>`).join('<i>+</i>')}</div><div class="qrr${on?' on':''}"><div class="qres${on?' got':''}">${on?glyph(c.r,[...c.m].map(d=>PC[+d])):'<b>?</b>'}</div>${on?scn(c.r,G[c.r][1]):''}</div></div>`;
+const gotR=c=>{const q=$('#lbody .qrr'),r=$('.qres',q);r.innerHTML=glyph(c.r,[...c.m].map(d=>PC[+d]));r.classList.add('got');q.classList.add('on');r.insertAdjacentHTML('afterend',scn(c.r,G[c.r][1]))};
 const lacts=(t,c)=>`<button class="btn" data-l="say" data-t="${t}">${IC.say} Listen</button>${c?`<button class="btn" data-l="anim" data-c="${c}">${IC.play} Stroke order</button>`:''}`;
 function cardH(it){const on=LS.on||it.t==='w';
  if(it.t==='p'){const b=blk(it.k);
@@ -1298,7 +1346,7 @@ function cardH(it){const on=LS.on||it.t==='w';
   <div class="rvx"><p class="bigpy"><span class="zh" style="color:var(--ink)">${c.r}</span> ${pyH(g[0])}</p><h2 class="en">${esc(g[1])}</h2><p class="story">${c.s}</p><div class="acts">${lacts(c.r,c.r)}</div></div></div></div>`}
  const w=wrd(it.k),syl=w[1].split(' '),cs=[...w[0]];
  const from=c=>{const l=LV[c];if(l==null||!(c in BI||c in CI))return '';const what=c in BI?'Its picture':'Its picture sum';return `<br><span class="mut">${l<LS.i?`${what} was in level ${l+1}.`:l===LS.i?`${what} is in this level.`:`${what} comes in level ${l+1}.`}</span>`};
- return `<div class="lcard on"><div class="stagecol"><div class="stage lst"><div class="lv wst" style="--fs:${[0,50,35,25][cs.length]||20}cqw">${cs.map((c,j)=>`<span class="wch"><span class="zh">${c}</span><span class="py">${pyH(syl[j]||'')}</span></span>`).join('')}</div><div class="wbox"></div></div></div>
+ return `<div class="lcard on"><div class="stagecol"><div class="stage lst wcs"><div class="lv">${scn(w[0],w[2])}<div class="wst" style="--fs:${[0,30,27,23][cs.length]||20}cqw">${cs.map((c,j)=>`<span class="wch"><span class="zh">${c}</span><span class="py">${pyH(syl[j]||'')}</span></span>`).join('')}</div></div><div class="wbox"></div></div></div>
  <div><span class="tag new">New word</span><span class="tag">${TOP[w[3]]}</span><h2 class="en">${esc(w[2])}</h2><div class="acts">${lacts(w[0],cs.length===1?w[0]:'')}</div>
  ${cs.length>1?`<h3 class="sm">Character by character</h3><div class="cbc">${cs.map((c,j)=>`<div class="cb"><span>${c in BI?ill(c):glyph(c)}</span><p><b class="t${tone(syl[j]||'')}">${syl[j]||''}</b> ${esc(G[c]?.[1]||'')}${from(c)}</p></div>`).join('')}</div>`:from(w[0])?`<p>${from(w[0]).slice(4)}</p>`:''}</div></div>`}
 const navH=(back,pri)=>`<div class="lnav"><button class="btn" data-l="back"${back?'':' disabled'}>${IC.prev} Back</button><button class="btn pri" data-l="go">${pri}</button></div>`;
@@ -1313,13 +1361,15 @@ function lq(it,i,av){const seen=LEVELS.slice(0,i+1).flatMap(l=>l.items),sk=t=>se
  else if(it.t==='c'){const c=cmb(it.k),g=G[c.r];m=pick(['sum','char'].filter(x=>x!==av));
   q=m==='sum'?{ans:c.r,zh:1,opts:optsP(sk('c'),COMBOS.map(x=>x.r),c.r,meanOf),prompt:`<div class="qp">${sumH(c,0)}</div>`,ask:'Which character do these make?'}
    :{ans:g[1],opts:optsP(sk('c').map(x=>G[x][1]),CHL.map(x=>G[x][1]),g[1]),prompt:ch(c.r),ask:'What does this character mean?'};
-  q.rev=`<p class="bigpy"><span class="zh" style="color:var(--ink)">${c.r}</span> ${pyH(g[0])}</p><p>${esc(g[1])}</p>`;q.say=c.r;q.c=c}
- else{const w=wrd(it.k),sw=sk('w').map(wrd),n=w[0].length,ns=w[1].split(' ').length;m=pick(['word','py','wm'].filter(x=>x!==av));
+  q.rev=revH(m==='char'?c.r:'',`<span class="zh" style="color:var(--ink)">${c.r}</span> ${pyH(g[0])}`,esc(g[1]));q.say=c.r;q.c=c}
+ else{const w=wrd(it.k),sw=sk('w').map(wrd),n=w[0].length,ns=w[1].split(' ').length;m=pick(['word','py','wm'].concat(CONC.has(it.k)&&scB(it.k)?['ws','wp']:[]).filter(x=>x!==av));
   const same=a=>a.filter(x=>x[0].length===n).map(x=>x[0]),sameS=a=>a.filter(x=>x[1].split(' ').length===ns).map(x=>x[1]);
-  q=m==='word'?{ans:w[0],zh:1,opts:optsP(same(sw),same(WORDS),w[0],k=>wrd(k)[2]),prompt:`<div class="qp"><p class="qen">${esc(w[2])}</p></div>`,ask:'Which characters mean this?'}
+  q=m==='word'?{ans:w[0],zh:1,opts:optsP(same(sw),same(WORDS),w[0],k=>wrd(k)[2]),prompt:enP(w),ask:'Which characters mean this?'}
+   :m==='ws'?{ans:w[0],zh:1,opts:optsP(conP(sk('w'),w[0]),conP([...CONC],w[0]),w[0],k=>wrd(k)[2]),prompt:`<div class="qp qps">${scn(w[0],w[2])}</div>`,ask:'Which word is this?'}
+   :m==='wp'?{ans:w[0],pc:1,opts:optsP(conP(sk('w'),w[0]),conP([...CONC],w[0]),w[0],k=>wrd(k)[2]),prompt:ch(w[0],n>2),ask:'Which picture shows this word?'}
    :m==='py'?{ans:w[1],py:1,opts:optsP(sameS(sw),sameS(WORDS),w[1]),prompt:ch(w[0],n>2),ask:'How do you say it?'}
    :{ans:w[2],opts:optsP(sw.map(x=>x[2]),WORDS.map(x=>x[2]),w[2]),prompt:ch(w[0],n>2),ask:'What does it mean?'};
-  q.rev=`<p class="bigpy"><span class="zh" style="color:var(--ink)">${w[0]}</span> ${pyH(w[1])}</p><p>${esc(w[2])}</p>`;q.say=w[0]}
+  q.rev=revH(m==='py'||m==='wm'?w[0]:'',`<span class="zh" style="color:var(--ink)">${w[0]}</span> ${pyH(w[1])}`,esc(w[2]));q.say=w[0]}
  q.m=m;q.key=it.k;return q}
 function initCheck(){const i=LS.i;let list=LEVELS[i].items.map(x=>({...x}));
  if(!LS.test&&i>0){const prev=LEVELS.slice(0,i).flatMap(l=>l.items);
@@ -1331,14 +1381,14 @@ function renderLesson(){if(!LS)return;if(!$('#lbody'))shell();const L=LEVELS[LS.
  else if(LS.ph==='learn'){setMeta('Ready for the check',1);const nq=n+(LS.i>0?Math.min(3,LEVELS.slice(0,LS.i).flatMap(l=>l.items).length):0);
   el.innerHTML=`<div class="ready"><div class="pv">${pvH(L)}</div><h2>Ready for the check?</h2><p>You’ve seen all ${n} cards. Now answer ${nq} quick questions. Get 80% right first time to finish the level${LEVELS[LS.i+1]?` and open level ${LS.i+2}`:''}.</p>${LS.i>0?'<p class="mut">A few questions come from earlier levels, to keep them fresh.</p>':''}</div>`+navH(true,`Start the check ${IC.next}`)}
  else if(LS.ph==='quiz'){const q=LS.cq,it=LS.list[LS.pos];setMeta(`${LS.test?'Test out':'Check'} · question ${LS.pos+1} of ${LS.list.length}`,LS.pos/LS.list.length);
-  el.innerHTML=`<div class="qcard lq">${q.prompt}<div>${it.rv?'<span class="tag">From an earlier level</span>':it.again?'<span class="tag">One more try</span>':''}<p class="ask">${q.ask}</p><div class="opts">${q.opts.map((o,k)=>`<button class="opt${q.zh?' zh':''}" data-o="${k}"><span class="k">${k+1}</span>${q.py?pyH(o):esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div></div>
+  el.innerHTML=`<div class="qcard lq">${q.prompt}<div>${it.rv?'<span class="tag">From an earlier level</span>':it.again?'<span class="tag">One more try</span>':''}<p class="ask">${q.ask}</p><div class="opts${q.pc?' pics':''}">${q.opts.map((o,k)=>`<button class="opt${q.zh?' zh':''}" data-o="${k}"><span class="k">${k+1}</span>${q.pc?scn(o,wrd(o)[2]):q.py?pyH(o):esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div></div>
   <div class="lnav"><span class="hint">Pick an answer${kbd?', or press 1 to 4':''}</span><button class="btn pri" data-l="next" hidden>Next ${IC.next}</button></div>`}
  else{setMeta('Results',1);el.innerHTML=resH()}
  const pb=$('#lbody [data-l=go]');if(pb&&LS.ph==='learn')pb.focus({preventScroll:true});
  if(LS.ph==='learn'&&LS.st<n&&L.items[LS.st].t==='w')say(L.items[LS.st].k,1)}
 function reveal(){const it=LEVELS[LS.i].items[LS.st];LS.on=1;$('#lbody .lcard').classList.add('on');
  if(it.t==='p'){$('#lbody .lv>.ill').classList.add('ch');say(sayOf(it.k),1)}
- else{const c=cmb(it.k),r=$('#lbody .qres');r.innerHTML=glyph(c.r,[...c.m].map(d=>PC[+d]));r.classList.add('got');say(c.r,1)}
+ else{const c=cmb(it.k);gotR(c);say(c.r,1)}
  $('#lbody [data-l=go]').innerHTML=`Next ${IC.next}`}
 function go(){if(!LS)return;const n=LEVELS[LS.i].items.length;
  if(LS.ph==='learn'){if(LS.st<n){const it=LEVELS[LS.i].items[LS.st];if(it.t!=='w'&&!LS.on)return reveal();LS.st++;LS.on=0}else initCheck();renderLesson();toTop()}
@@ -1349,9 +1399,9 @@ function answerL(k){const q=LS&&LS.cq,it=LS&&LS.list[LS.pos];if(!q||q.done||k>=q
  let more='';if(!it.again)LS.first[it.k]=ok;if(!ok&&!it.again){LS.list.push({...it,again:1,av:q.m});more='<p class="mut">This one comes back once more before the end.</p>'}
  tally(it.k,ok);$('#lbody .fb').innerHTML=(ok?'<b>Yes!</b>':'<b>Not quite.</b>')+q.rev+more;
  if(q.m==='pic'){const s=$('#lbody .qp .ill');if(s)s.classList.add('ch')}
- if(q.m==='sum'){const r=$('#lbody .qres');r.innerHTML=glyph(q.c.r,[...q.c.m].map(d=>PC[+d]));r.classList.add('got')}
+ if(q.m==='sum')gotR(q.c);
  say(q.say,1);setMeta(`${LS.test?'Test out':'Check'} · question ${LS.pos+1} of ${LS.list.length}`,(LS.pos+1)/LS.list.length);
- $('#lbody .hint').outerHTML=`<button class="btn" data-l="say" data-t="${q.say}">${IC.say} Listen</button>`;const nx=$('#lbody [data-l=next]');nx.hidden=false;nx.focus({preventScroll:true})}
+ $('#lbody .hint').outerHTML=`<button class="btn" data-l="say" data-t="${q.say}">${IC.say} Listen</button>`;const nx=$('#lbody [data-l=next]');nx.hidden=false;nx.focus({preventScroll:true});$('#lbody .fb').scrollIntoView({behavior:rm?'auto':'smooth',block:'nearest'})}
 function finishCheck(){const i=LS.i,L=LEVELS[i],keys=Object.keys(LS.first),n=keys.length,right=keys.filter(k=>LS.first[k]).length,
   pass=right*5>=n*4,stars=right===n?3:right*10>=n*9?2:pass?1:0,unitWas=LEVELS.every((l,j)=>l.u!==L.u||done(j)),allWas=doneN()===LEVELS.length,wasDone=done(i)&&!PR.lv[L.id].x;
  if(pass){const o=PR.lv[L.id]&&!PR.lv[L.id].x?PR.lv[L.id]:{s:0,p:0};PR.lv[L.id]={s:Math.max(o.s,stars),p:Math.max(o.p,Math.round(right/n*100))};
@@ -1405,7 +1455,7 @@ async function load(){const el=$('#load');
  catch(e){el.textContent='The stroke data didn’t load, so characters are shown in a plain font.'}}
 async function start(d){Object.keys(S).forEach(k=>{if(d&&d[k]!=null&&typeof d[k]===typeof S[k])S[k]=d[k]});
  window.claude?.hot?.snapshot?.(()=>({...S}));
- await load();
+ await Promise.all([load(),loadPics()]);
  renderGrid();renderCombine();renderWords();$('#q').value=S.qs;filt();applyPool();
  selPic(S.p|0);selWord(Math.min(S.w|0,WORDS.length-1));
  if(LEVELS[S.lv]&&S.ph==='learn')LS={i:S.lv,ph:'learn',st:Math.min(S.st|0,LEVELS[S.lv].items.length),on:0};

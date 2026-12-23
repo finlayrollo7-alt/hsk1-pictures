@@ -21,14 +21,15 @@ It then opens full screen from its own icon and works offline: the fonts, stroke
 | --- | --- |
 | `index.html` | The whole app: pictures, word list, levels and code |
 | `chars.json` | Stroke and outline data for the 213 characters used |
+| `pics.json` | The word pictures: one small scene per word and picture sum |
 | `hanzi-writer.min.js` | Stroke-order animation and tracing (Hanzi Writer 3.7.3) |
 | `sw.js` | Service worker that keeps the app available offline |
 | `manifest.webmanifest`, `icons/` | What phones need to install it |
 | `fonts/` | Noto Sans SC (a subset), Fredoka and Nunito Sans |
-| `LICENSES.txt` | Licences for the fonts, stroke data and Hanzi Writer |
+| `LICENSES.txt` | Licences for the fonts, stroke data, Hanzi Writer and Fluent Emoji |
 
 There is no build step: the files are served as they are. When any file changes, update the cache name in `sw.js` so installed copies pick up the new version.
 
 ## Credits
 
-Characters are drawn in Noto Sans SC. Stroke order and tracing use handwriting data from the Make Me a Hanzi project (Arphic Public License) with Hanzi Writer (MIT). Headings use Fredoka and body text Nunito Sans (SIL Open Font License). Full texts are in `LICENSES.txt`. The pictures, stories and app code were written for this app.
+Characters are drawn in Noto Sans SC. Stroke order and tracing use handwriting data from the Make Me a Hanzi project (Arphic Public License) with Hanzi Writer (MIT). Headings use Fredoka and body text Nunito Sans (SIL Open Font License). Full texts are in `LICENSES.txt`. The word pictures are built from Microsoft's Fluent Emoji (MIT). The 32 character pictures, stories and app code were written for this app.
