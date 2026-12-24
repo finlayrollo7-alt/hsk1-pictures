@@ -5,6 +5,8 @@ An illustrated app for learning the HSK 1 Chinese characters. Every character st
 - **Path:** each level has about ten learning cards, then a short check quiz. Pass with 80% to open the next level; get every answer right for three stars.
 - **Browse:** every picture, picture sum and word stays open to explore, with tone-coloured pinyin, stroke-order animation and tracing.
 - **Practise:** mixed quizzes, either across all of HSK 1 or only the levels you've finished.
+- **Flash cards:** four piles and a Learned pile (the Leitner system). A card you get right moves up a pile, a card you miss stays, and higher piles come round less often.
+- **Daily streak:** a day counts once you've done 10 cards or questions anywhere in the app.
 
 ## Use it on your phone
 
