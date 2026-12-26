@@ -1,7 +1,7 @@
 {
   "name": "HSK 1 in pictures",
   "short_name": "HSK 1",
-  "description": "Learn the HSK 1 Chinese characters through pictures, in 18 short levels.",
+  "description": "Learn the HSK 1 Chinese characters through pictures, in 32 short levels covering the new HSK 1 exam.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

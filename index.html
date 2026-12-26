@@ -6,7 +6,7 @@
 <title>HSK 1 in pictures</title>
 <meta name="theme-color" content="#e03a26" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#b42f1e" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Learn the HSK 1 Chinese characters through pictures, in 18 short levels.">
+<meta name="description" content="Learn the HSK 1 Chinese characters through pictures, in 32 short levels covering the new HSK 1 exam.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
@@ -168,6 +168,7 @@ h3.sm{font-size:17px;margin:22px 0 10px;color:var(--mut)}
 .bt.w>svg{visibility:hidden}
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:44px;margin-bottom:16px}
 .srch{display:flex;align-items:center;gap:12px}
+#wcount{flex:none;white-space:nowrap}
 #wcount{white-space:nowrap}
 #q{min-height:44px;font-size:16px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:min(100%,300px)}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -542,7 +543,7 @@ body.focus>header,body.focus>footer{display:none}
     <button class="pysw" data-py aria-label="Pinyin" aria-pressed="true">Pinyin</button>
     <div>
       <h1>HSK 1 in pictures</h1>
-      <p class="lede">Every Chinese character started life as a picture. Follow the path through 18 short levels, from 32 pictures to all 149 HSK 1 words.</p>
+      <p class="lede">Every Chinese character started life as a picture. Follow the path through 32 short levels, from 32 pictures to all 300 words in the new HSK 1 exam.</p>
     </div>
     <div class="hdr">
       <div class="prog" id="prog" aria-live="polite"></div>
@@ -599,10 +600,11 @@ body.focus>header,body.focus>footer{display:none}
       <h2>Snap pictures together</h2>
       <p>Put two or three pictures side by side and you get a new character. The colours show where each part ends up. Sometimes a part brings its meaning, sometimes just its sound.</p>
       <p class="key"><span style="--k:var(--p0)">first part</span><span style="--k:var(--p1)">second part</span><span style="--k:var(--p2)">third part</span></p>
+      <p><button class="btn" id="tofam">Jump to character families</button></p>
     </div>
     <div class="wrap eqs" id="eqs"></div>
-    <div class="wrap intro sec2">
-      <h2>Character families</h2>
+    <div class="wrap intro sec2" id="famh">
+      <h2 tabindex="-1">Character families</h2>
       <p>Squeezed onto the side or top of a character, a part works as a hint to the meaning. These families cover most of HSK 1.</p>
     </div>
     <div class="wrap fams" id="fams"></div>
@@ -672,7 +674,7 @@ const ell=(x,y,rx,ry,c,a=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"
 /* ---------- the 32 picture characters ---------- */
 const GROUPS=['People','Body','Sky','Nature','Home and things','Position'];
 const BLOCKS=[
-{c:'人',py:'rén',en:'person',g:0,in:'你他们什个会今住做作候坐茶',s:'A person striding along: one leg forward, one leg back.',n:'Squeezed onto the left of a character it stands up straight as 亻, as in 你 (you) and 他 (he).',col:'#2f6fde',
+{c:'人',py:'rén',en:'person',g:0,in:'你他们什个会今住做作候坐茶件休',s:'A person striding along: one leg forward, one leg back.',n:'Squeezed onto the left of a character it stands up straight as 亻, as in 你 (you) and 他 (he).',col:'#2f6fde',
  b:BG('#c8ecfb')+P('M0 895H1024V1024H0Z','#f2d49b')+shadow(512,900,430)+L('M470 250L330 395M545 250L695 385','#2f6fde',40)+C(326,399,28,SK)+C(699,389,28,SK),
  f:head(507,58,48)+shoe(128,888,-20)+shoe(905,884,20)},
 {c:'大',py:'dà',en:'big',g:0,in:'天太',s:'A person stretching both arms out as wide as they can go: big!',col:'#e8402a',
@@ -681,26 +683,26 @@ const BLOCKS=[
 {c:'小',py:'xiǎo',en:'small',g:0,in:'少',s:'A little one with arms held in close, standing in grass that is taller than they are.',col:'#f08a24',
  b:BG('#ffd6dc')+P('M0 900H1024V1024H0Z','#9bd77a')+P('M40 1024Q70 640 20 330Q120 620 140 1024Z','#3aa35b')+P('M130 1024Q190 700 250 420Q220 720 230 1024Z','#57bf6e')+P('M1000 1024Q960 650 1010 300Q900 620 880 1024Z','#3aa35b')+P('M890 1024Q830 700 770 430Q800 720 790 1024Z','#57bf6e')+shadow(450,902,190)+L('M480 255L330 335M552 255L700 330','#f08a24',44)+C(110,712,28,SK)+C(930,722,28,SK),
  f:head(516,66,48)+shoe(320,895,0)+shoe(552,905,0)},
-{c:'女',py:'nǚ',en:'woman',g:0,in:'她好妈姐',s:'A woman mid-dance: arms out wide, legs crossed in a graceful step.',col:'#d6336c',
+{c:'女',py:'nǚ',en:'woman',g:0,in:'她好妈姐妹奶要',s:'A woman mid-dance: arms out wide, legs crossed in a graceful step.',col:'#d6336c',
  b:BG('#ffd0c2')+P('M0 900H1024V1024H0Z','#f7b3a0')+P('M400 520Q530 500 660 520L860 870Q520 950 170 870Z','#f7a1b0')+L('M125 348C80 470 180 560 100 700','#ffc23c',26)+L('M902 348C950 470 860 560 940 700','#ffc23c',26),
  f:C(505,18,18,HAIR)+head(468,54,42)+C(125,348,30,SK)+C(902,348,30,SK)},
-{c:'子',py:'zǐ',en:'child',g:0,in:'好字学',s:'A baby wrapped up snug, little arms waving out of the blanket.',col:'#2f6fde',
+{c:'子',py:'zǐ',en:'child',g:0,in:'好字学孩',s:'A baby wrapped up snug, little arms waving out of the blanket.',col:'#2f6fde',
  b:BG('#cfe8ff')+P('M380 400Q510 360 640 400L670 820Q510 930 350 820Z','#fff6d6')+C(512,265,118,SK)+L('M500 150Q508 112 542 118',HAIR,12),
  f:C(470,292,11,K)+C(554,288,11,K)+L('M485 328Q512 350 540 326',K,9)+C(440,322,17,'#ffb3c1')+C(582,318,17,'#ffb3c1')+C(115,532,34,SK)+C(910,532,34,SK)},
 {c:'儿',py:'ér',en:'child; son',g:0,in:'先见现觉视',s:'Just the legs of a child running off to play.',n:'At the end of a word, 儿 adds a little “r” sound: 哪儿 (nǎr), where.',col:'#7b5cd6',
  b:BG('#d9f2e6')+P('M0 900H1024V1024H0Z','#a7dcbf')+shadow(512,902,420)+L('M290 170L170 330M705 160L845 310','#ffc23c',46)+rect(255,95,480,160,'#ffc23c',75)+C(166,334,28,SK)+C(849,314,28,SK),
  f:head(495,52,46)+shoe(128,893,-25)+shoe(760,900,0)},
-{c:'口',py:'kǒu',en:'mouth',g:1,in:'吃喝叫吗呢哪喂听号回和名喜语话高客商',s:'A wide-open mouth: lips, teeth and tongue.',n:'On the left of a character, 口 usually means something you do with your mouth, or a sound you make.',col:'#e8402a',
+{c:'口',py:'kǒu',en:'mouth',g:1,in:'吃喝叫吗呢哪喂听号回和名喜语话高客商吧唱只问哥知可',s:'A wide-open mouth: lips, teeth and tongue.',n:'On the left of a character, 口 usually means something you do with your mouth, or a sound you make.',col:'#e8402a',
  b:BG('#ffe08a')+C(110,560,50,'#ff9a8a',' opacity=".55"')+C(915,560,50,'#ff9a8a',' opacity=".55"')+rect(263,276,498,468,'#6b1d1d')+rect(263,276,498,66,'#fff')+L('M363 280V340M463 280V340M563 280V340M663 280V340','#e8dccb',7)+ell(512,705,170,48,'#ff7a8a'),
  f:''},
 {c:'目',py:'mù',en:'eye',g:1,in:'看睡想',s:'An eye turned on its side. The lines inside are the eyelids around the pupil.',col:K,
  b:BG('#d7ecff')+P('M512 70C960 300 960 740 512 960C64 740 64 300 512 70Z','#fff')+C(512,505,150,'#5aa9ff')+C(512,505,95,'#2f6fde')+C(512,505,52,'#111')+C(542,482,16,'#fff')+L('M160 360L80 320M150 505L55 505M160 650L80 690M864 360L944 320M874 505L969 505M864 650L944 690',K,18),
  f:''},
-{c:'心',py:'xīn',en:'heart',g:1,in:'想怎',s:'A heart: the long curved stroke holds it, the three dots are its beat.',col:'#9d0b28',
+{c:'心',py:'xīn',en:'heart',g:1,in:'想怎您息',s:'A heart: the long curved stroke holds it, the three dots are its beat.',col:'#9d0b28',
  b:BG('#ffd9e0')+P('M512 900C280 760 60 600 70 400C80 220 300 150 420 250L512 330L604 250C724 150 944 220 954 400C964 600 744 760 512 900Z','#ff6b7a')+`<ellipse cx="250" cy="330" rx="60" ry="34" fill="#fff" opacity=".45" transform="rotate(-35 250 330)"/>`,f:''},
-{c:'手',py:'shǒu',en:'hand',g:1,in:'看打',s:'An open hand with the fingers spread.',n:'On the left of a character it becomes 扌, as in 打 (make a call). Squeezed on top, it shades the eye in 看 (look).',col:'#8a4b2a',
+{c:'手',py:'shǒu',en:'hand',g:1,in:'看打找',s:'An open hand with the fingers spread.',n:'On the left of a character it becomes 扌, as in 打 (make a call). Squeezed on top, it shades the eye in 看 (look).',col:'#8a4b2a',
  b:BG('#ffe8cc')+L('M335 430V150M445 430V95M555 430V115M660 450V200',SK,96)+L('M330 640L150 450',SK,104)+rect(282,300,462,540,SK,190)+rect(395,760,250,264,SK)+rect(360,900,320,124,'#2f6fde',20)+[[335,150],[445,95],[555,115],[660,200]].map(([x,y])=>ell(x,y-14,26,20,'#ffe3c9')).join(''),f:''},
-{c:'日',py:'rì',en:'sun; day',g:2,in:'明昨星时是',s:'The sun. Ancient scripts drew a circle with a dot inside; written with a brush, the circle became a box.',col:'#d9480f',
+{c:'日',py:'rì',en:'sun; day',g:2,in:'明昨星时是早晚间',s:'The sun. Ancient scripts drew a circle with a dot inside; written with a brush, the circle became a box.',col:'#d9480f',
  b:BG('#c8ecfb')+rays(492,530,370,455,12,'#ffb000',36,Math.PI/12)+C(492,530,335,'#ffc23c')+C(492,530,285,'#ffd45c'),f:''},
 {c:'月',py:'yuè',en:'moon; month',g:2,in:'朋有服脑期',s:'A crescent moon. One month is one turn of the moon.',n:'On the left of a character, 月 often stands for a part of the body (from an old form of 肉, meat), as in 脑, brain.',col:'#f29d0d',
  b:BG('#1f3a6e')+P('M640 60A440 440 0 1 0 640 940A584 584 0 0 1 640 60Z','#fff3c4'),
@@ -708,24 +710,24 @@ const BLOCKS=[
 {c:'夕',py:'xī',en:'dusk; evening',g:2,in:'名多岁',s:'The moon only half risen: evening. It is 月, the moon, with a stroke missing.',col:'#fff1bf',
  b:grad('#27346e','#f08a5d')+C(820,960,170,'#ffb347')+P('M0 930Q260 850 520 915T1024 890V1024H0Z','#3a2440'),
  f:star(160,160,26)+star(850,150,30)+star(800,560,16)+star(110,660,14)},
-{c:'雨',py:'yǔ',en:'rain',g:2,in:'电',w:'下雨',s:'Raindrops falling from a cloud under the sky.',n:'The old form of 电, electricity, was 電: rain with a bolt of lightning underneath.',col:['#5c6f87','#5c6f87','#5c6f87','#5c6f87','#2f86de','#2f86de','#2f86de','#2f86de'],
+{c:'雨',py:'yǔ',en:'rain',g:2,in:'电雪零',w:'下雨',s:'Raindrops falling from a cloud under the sky.',n:'The old form of 电, electricity, was 電: rain with a bolt of lightning underneath.',col:['#5c6f87','#5c6f87','#5c6f87','#5c6f87','#2f86de','#2f86de','#2f86de','#2f86de'],
  b:BG('#dfe7ef')+C(320,190,105,'#fff')+C(470,140,135,'#fff')+C(640,175,120,'#fff')+C(770,230,85,'#fff')+rect(300,190,490,125,'#fff',60),
  f:drop(300,935,.5,'#2f86de')+drop(520,905,.6,'#2f86de')+drop(720,950,.5,'#2f86de')},
-{c:'木',py:'mù',en:'tree; wood',g:3,in:'本杯机椅桌校样果茶想来',s:'A tree: branches spread at the top, roots spread below.',col:'#7a4a2a',
+{c:'木',py:'mù',en:'tree; wood',g:3,in:'本杯机椅桌校样果茶想来床休条',s:'A tree: branches spread at the top, roots spread below.',col:'#7a4a2a',
  b:BG('#cdeefc')+P('M0 830Q512 770 1024 830V1024H0Z','#7cc45a')+C(490,215,195,'#3aa35b')+C(305,320,150,'#3aa35b')+C(690,310,160,'#3aa35b')+C(495,380,150,'#3aa35b')+C(420,160,80,'#5cc06f')+C(650,250,56,'#5cc06f'),f:''},
 {c:'生',py:'shēng',en:'grow; be born',g:3,in:'星',w:'学生 医生 先生',s:'A young shoot pushing up out of the ground and putting out leaves.',col:'#2a7d44',
  b:BG('#fff2c2')+C(900,120,60,'#ffc23c')+P('M0 880Q512 840 1024 880V1024H0Z','#9a6a43')+leaf(860,308,150,-25)+leaf(826,566,130,-15,'#57bf6e')+leaf(125,462,140,150)+leaf(220,566,110,185,'#57bf6e'),
  f:C(512,62,40,'#e8402a')+C(512,62,17,'#ffc23c')},
 {c:'米',py:'mǐ',en:'rice',g:3,in:'',w:'米饭',s:'Grains of rice scattered around the stalk.',col:'#b07a1e',
  b:BG('#ffe9c2')+grain(323,286,40)+grain(642,232,-55)+grain(170,250,25)+grain(860,250,-30)+grain(170,905,-20)+grain(850,905,20)+grain(330,975,10)+grain(700,975,-10),f:''},
-{c:'田',py:'tián',en:'field',g:3,in:'果里',s:'A rice field divided into four plots by raised paths.',col:'#6b4226',
+{c:'田',py:'tián',en:'field',g:3,in:'果里男',s:'A rice field divided into four plots by raised paths.',col:'#6b4226',
  b:BG('#cdeefc')+P('M0 230Q260 120 520 200T1024 170V1024H0Z','#a8d98a')+rect(125,135,775,760,'#b98a5a',30)+rect(235,242,229,218,'#9bd77a')+rect(549,242,240,218,'#6cc06b')+rect(235,542,229,232,'#c9e07a')+rect(549,542,240,232,'#88cf6f')+[[235,242,464,460],[549,242,789,460],[235,542,464,774],[549,542,789,774]].flatMap(([a,b,c,d])=>[[.3,.45],[.7,.45],[.3,.85],[.7,.85]].map(([u,v])=>sprout(Math.round(a+(c-a)*u),Math.round(b+(d-b)*v)))).join(''),
  f:''},
 {c:'山',py:'shān',en:'mountain',g:3,in:'岁出',s:'Three peaks, the middle one tallest.',col:'#23405e',
  b:grad('#9fd8f5','#eaf7ff')+P('M640 780L820 340L1010 780Z','#8fb0cf')+P('M20 790L205 440L420 790Z','#8fb0cf')+P('M220 790L495 110L790 790Z','#5f86ad')+P('M495 110L420 295L462 270L497 310L535 268L575 296Z','#fff')+P('M205 440L168 512L205 495L242 512Z','#fff')+P('M820 340L782 432L820 410L858 432Z','#fff')+P('M0 780H1024V1024H0Z','#7cb38a'),f:''},
 {c:'水',py:'shuǐ',en:'water',g:3,in:'汉没漂',s:'A stream running down the middle, with water splashing out on both sides.',n:'On the left of a character it shrinks to three drops, 氵, as in 汉 (Chinese) and 没 (not).',col:'#1565c0',
  b:BG('#d6f0ff')+P('M0 860Q128 820 256 860T512 860T768 860T1024 860V1024H0Z','#7cc6f2')+L('M60 935Q150 905 240 935M600 965Q690 935 780 965','#fff',12)+drop(230,250,1)+drop(830,560,.8)+drop(700,110,.55)+drop(150,640,.7),f:''},
-{c:'火',py:'huǒ',en:'fire',g:3,in:'点热',s:'Flames leaping up, with sparks flying off either side.',n:'At the bottom of a character it becomes four dots, 灬, as in 热 (hot) and 点.',col:'#a4161a',
+{c:'火',py:'huǒ',en:'fire',g:3,in:'点热',w:'火车',s:'Flames leaping up, with sparks flying off either side.',n:'At the bottom of a character it becomes four dots, 灬, as in 热 (hot) and 点.',col:'#a4161a',
  b:BG('#ffe7cc')+`<defs><radialGradient id="{id}"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs><circle cx="512" cy="600" r="480" fill="url(#{id})"/>`+`<rect x="250" y="890" width="530" height="62" rx="31" fill="#7a4a2a" transform="rotate(7 515 921)"/><rect x="250" y="890" width="530" height="62" rx="31" fill="#8f5a35" transform="rotate(-7 515 921)"/>`+P('M520 60C640 250 860 330 820 620C790 820 650 915 512 915C360 915 210 820 200 620C190 430 330 380 360 250C400 340 430 380 470 400C460 300 480 170 520 60Z','#f08a24')+P('M520 330C600 460 700 520 680 700C665 820 590 880 512 880C430 880 350 820 345 700C340 590 420 560 450 470C480 520 500 530 520 540C510 470 505 400 520 330Z','#ffc23c'),
  f:C(150,250,14,'#f08a24')+C(880,210,11,'#f08a24')+C(810,90,8,'#ffc23c')+C(230,120,9,'#ffc23c')},
 {c:'土',py:'tǔ',en:'earth; soil',g:3,in:'坐在去块',s:'A mound of earth on the ground, with a sprout poking out of the top.',col:'#4a2c1a',
@@ -734,13 +736,13 @@ const BLOCKS=[
 {c:'艹',py:'cǎo',en:'grass',g:3,in:'茶菜苹',s:'Two sprouts of grass. On top of a character it means a plant.',n:'It is only ever used as part of other characters, never on its own.',col:'#2a7d44',
  b:BG('#cdeefc')+P('M0 318H1024V1024H0Z','#b07a4e')+L('M356 480Q340 560 300 620M356 480Q380 560 420 610M658 480Q640 560 600 620M658 480Q690 560 720 600','#d9a874',10)+leaf(350,152,140,-125)+leaf(362,152,150,-58,'#57bf6e')+leaf(652,152,140,-122)+leaf(665,152,155,-55,'#57bf6e')+L('M120 318Q130 262 145 318M840 318Q855 252 870 318','#3aa35b',14)+ell(200,720,44,24,'#94643c')+ell(820,800,50,26,'#94643c')+ell(480,880,36,20,'#94643c'),
  f:''},
-{c:'门',py:'mén',en:'door',g:4,in:'们',s:'A doorway with its doors swung open and a lantern hanging beside it.',n:'Its sound, mén, is borrowed by 们 (men), the plural ending in 我们, we.',col:'#4a2c1a',
+{c:'门',py:'mén',en:'door',g:4,in:'们问间',s:'A doorway with its doors swung open and a lantern hanging beside it.',n:'Its sound, mén, is borrowed by 们 (men), the plural ending in 我们, we.',col:'#4a2c1a',
  b:BG('#f3dcc0')+rect(233,214,567,666,'#ffd27a')+P('M233 720H800V880H233Z','#f2b45c')+P('M233 214L350 250L350 840L233 880Z','#a0522d')+P('M800 214L683 250L683 840L800 880Z','#a0522d')+C(330,545,14,'#ffc23c')+C(703,545,14,'#ffc23c')+rect(150,880,724,42,'#c9a98a')+rect(110,922,804,46,'#b3927a')+rect(932,226,26,18,'#ffc23c')+ell(945,320,52,64,'#e8402a')+L('M945 258V382M917 266Q897 320 917 374M973 266Q993 320 973 374','#b3221a',6)+rect(928,382,34,18,'#ffc23c')+L('M945 400V440','#ffc23c',8),
  f:''},
-{c:'宀',py:'mián',en:'roof',g:4,in:'字家客',s:'A roof with its ridge on top. Whatever sits underneath is sheltered, at home.',n:'It is only ever used as part of other characters, never on its own.',col:'#3b120b',
+{c:'宀',py:'mián',en:'roof',g:4,in:'字家客它宜',s:'A roof with its ridge on top. Whatever sits underneath is sheltered, at home.',n:'It is only ever used as part of other characters, never on its own.',col:'#3b120b',
  b:BG('#cdeefc')+P('M0 930H1024V1024H0Z','#7cc45a')+rect(250,440,520,500,'#fff1d6')+P('M445 940V780A65 65 0 0 1 575 780V940Z','#8a5a3b')+`<rect x="300" y="560" width="90" height="90" fill="#8fd3f4" stroke="#8a5a3b" stroke-width="10"/><rect x="634" y="560" width="90" height="90" fill="#8fd3f4" stroke="#8a5a3b" stroke-width="10"/>`+P('M495 150L150 300L130 460L260 440L770 440L895 460L875 300Z','#d8452b'),
  f:''},
-{c:'车',py:'chē',en:'vehicle',g:4,in:'',w:'出租车',s:'A cart seen from above: an axle with a wheel at each end. Today it is any vehicle, like this taxi.',n:'The old form, 車, shows the cart and its wheels even more clearly.',col:K,
+{c:'车',py:'chē',en:'vehicle',g:4,in:'',w:'出租车 火车',s:'A cart seen from above: an axle with a wheel at each end. Today it is any vehicle, like this taxi.',n:'The old form, 車, shows the cart and its wheels even more clearly.',col:K,
  b:BG('#8d929a')+L('M38 20V110M38 180V270M38 340V430M38 500V590M38 660V750M38 820V910M986 20V110M986 180V270M986 340V430M986 500V590M986 660V750M986 820V910','#e9ebee',14)+rect(90,170,80,200,'#222',30)+rect(855,170,80,200,'#222',30)+rect(70,615,85,210,'#222',32)+rect(870,615,85,210,'#222',32)+rect(210,45,605,945,'#ffc23c',150)+rect(290,330,445,420,'#ffd45c',60)+C(300,90,24,'#fff8d0')+C(725,90,24,'#fff8d0')+rect(290,955,70,22,'#e8402a',8)+rect(665,955,70,22,'#e8402a',8),
  f:''},
 {c:'几',py:'jǐ',en:'small table; how many',g:4,in:'机',s:'A low table on two legs, with a teapot on top.',n:'On its own, 几 asks “how many?” about small numbers: 几岁? How old?',col:'#6b4226',
@@ -782,6 +784,29 @@ const WORDS=`我|wǒ|I; me|p
 小姐|xiǎo jiě|Miss; young lady|p
 人|rén|person|p
 谁|shéi|who|p
+你们|nǐ men|you (more than one)|p
+他们|tā men|they; them|p
+她们|tā men|they; them (women and girls)|p
+它|tā|it|p
+它们|tā men|they; them (animals and things)|p
+您|nín|you (polite)|p
+们|men|makes people plural|p
+大家|dà jiā|everyone|p
+家人|jiā rén|family; family member|p
+哥哥|gē ge|older brother|p
+姐姐|jiě jie|older sister|p
+弟弟|dì di|younger brother|p
+妹妹|mèi mei|younger sister|p
+孩子|hái zi|child|p
+男|nán|male; man|p
+女|nǚ|female; woman|p
+女士|nǚ shì|Ms; lady|p
+男朋友|nán péng you|boyfriend|p
+女朋友|nǚ péng you|girlfriend|p
+小朋友|xiǎo péng yǒu|child; kid (a friendly word)|p
+小学生|xiǎo xué shēng|primary school pupil|p
+中学生|zhōng xué shēng|secondary school student|p
+大学生|dà xué shēng|university student|p
 一|yī|one|n
 二|èr|two|n
 三|sān|three|n
@@ -800,6 +825,20 @@ const WORDS=`我|wǒ|I; me|p
 些|xiē|some|n
 岁|suì|years old|n
 钱|qián|money|n
+零|líng|zero|n
+两|liǎng|two (of something)|n
+百|bǎi|hundred|n
+千|qiān|thousand|n
+半|bàn|half|n
+一半|yí bàn|half (of it)|n
+第|dì|puts numbers in order (第一, first)|n
+口|kǒu|mouth; counts people in a family|n
+件|jiàn|counts clothes and matters|n
+只|zhī|counts animals|n
+元|yuán|yuan (on price tags)|n
+一些|yì xiē|some; a few|n
+一点儿|yì diǎn r|a little; a bit|n
+一下|yí xià|briefly; a bit|n
 今天|jīn tiān|today|t
 明天|míng tiān|tomorrow|t
 昨天|zuó tiān|yesterday|t
@@ -814,6 +853,23 @@ const WORDS=`我|wǒ|I; me|p
 分钟|fēn zhōng|minute|t
 现在|xiàn zài|now|t
 时候|shí hou|time; moment|t
+白天|bái tiān|daytime|t
+早上|zǎo shang|morning; early morning|t
+晚上|wǎn shang|evening; night|t
+早|zǎo|early|t
+晚|wǎn|late|t
+今年|jīn nián|this year|t
+明年|míng nián|next year|t
+去年|qù nián|last year|t
+天|tiān|day; sky|t
+日|rì|day (in dates); sun|t
+星期日|xīng qī rì|Sunday|t
+星期天|xīng qī tiān|Sunday (in speech)|t
+时间|shí jiān|time|t
+小时|xiǎo shí|hour|t
+分|fēn|minute; cent|t
+前|qián|before; in front|t
+后|hòu|after; behind|t
 吃|chī|eat|f
 喝|hē|drink|f
 米饭|mǐ fàn|cooked rice|f
@@ -823,6 +879,16 @@ const WORDS=`我|wǒ|I; me|p
 水果|shuǐ guǒ|fruit|f
 苹果|píng guǒ|apple|f
 杯子|bēi zi|cup; glass|f
+饭|fàn|meal; cooked rice|f
+早饭|zǎo fàn|breakfast|f
+午饭|wǔ fàn|lunch|f
+晚饭|wǎn fàn|dinner|f
+鸡蛋|jī dàn|egg|f
+牛奶|niú nǎi|milk|f
+面包|miàn bāo|bread|f
+面条儿|miàn tiáo r|noodles|f
+包子|bāo zi|steamed bun|f
+饺子|jiǎo zi|dumplings|f
 中国|Zhōng guó|China|l
 北京|Běi jīng|Beijing|l
 家|jiā|home; family|l
@@ -855,6 +921,45 @@ const WORDS=`我|wǒ|I; me|p
 那|nà|that|l
 哪|nǎ|which|l
 哪儿|nǎ r|where|l
+这儿|zhè r|here|l
+这里|zhè lǐ|here|l
+那儿|nà r|there|l
+那里|nà lǐ|there|l
+哪里|nǎ lǐ|where|l
+这边|zhè biān|this side; here|l
+那边|nà biān|that side; there|l
+边|biān|side; edge|l
+外|wài|outside|l
+外边|wài bian|outside|l
+这个|zhè ge|this one; this|l
+那个|nà ge|that one; that|l
+哪个|nǎ ge|which one; which|l
+这些|zhè xiē|these|l
+那些|nà xiē|those|l
+哪些|nǎ xiē|which ones; which|l
+国|guó|country|l
+店|diàn|shop|l
+书店|shū diàn|bookshop|l
+超市|chāo shì|supermarket|l
+公司|gōng sī|company|l
+电影院|diàn yǐng yuàn|cinema|l
+房间|fáng jiān|room|l
+小学|xiǎo xué|primary school|l
+中学|zhōng xué|secondary school|l
+大学|dà xué|university|l
+车|chē|car; vehicle|l
+火车|huǒ chē|train|l
+手机|shǒu jī|mobile phone|l
+电话|diàn huà|telephone; phone call|l
+汉字|Hàn zì|Chinese character|l
+中文|Zhōng wén|Chinese (language)|l
+课|kè|lesson; class|l
+问题|wèn tí|question; problem|l
+歌|gē|song|l
+事|shì|matter; something to do|l
+病|bìng|illness; be ill|l
+雨|yǔ|rain|l
+雪|xuě|snow|l
 是|shì|be (am, is, are)|a
 有|yǒu|have; there is|a
 没有|méi yǒu|not have; there isn’t|a
@@ -886,6 +991,35 @@ const WORDS=`我|wǒ|I; me|p
 喜欢|xǐ huan|like|a
 请|qǐng|please; invite|a
 下雨|xià yǔ|rain|a
+见|jiàn|see; meet|a
+听见|tīng jiàn|hear|a
+问|wèn|ask|a
+说话|shuō huà|speak; talk|a
+知道|zhī dào|know (a fact)|a
+觉得|jué de|feel; think|a
+要|yào|want; need|a
+可以|kě yǐ|can; may|a
+给|gěi|give|a
+找|zhǎo|look for|a
+卖|mài|sell|a
+穿|chuān|wear; put on|a
+到|dào|arrive; reach|a
+玩|wán|play; have fun|a
+唱|chàng|sing|a
+学|xué|learn; study|a
+读书|dú shū|read books; study|a
+上学|shàng xué|go to school|a
+上课|shàng kè|go to class; have class|a
+下课|xià kè|finish class|a
+上班|shàng bān|go to work; be at work|a
+下班|xià bān|finish work|a
+开车|kāi chē|drive|a
+起床|qǐ chuáng|get up|a
+睡|shuì|sleep|a
+休息|xiū xi|rest; take a break|a
+做饭|zuò fàn|cook; make a meal|a
+生病|shēng bìng|be ill; fall ill|a
+看病|kàn bìng|see a doctor|a
 大|dà|big|d
 小|xiǎo|small|d
 多|duō|many; much|d
@@ -898,6 +1032,18 @@ const WORDS=`我|wǒ|I; me|p
 很|hěn|very|d
 太|tài|too (much)|d
 都|dōu|all; both|d
+贵|guì|expensive|d
+便宜|pián yi|cheap|d
+新|xīn|new|d
+对|duì|correct; right|d
+忙|máng|busy|d
+好吃|hǎo chī|tasty|d
+好看|hǎo kàn|pretty; good to watch|d
+好听|hǎo tīng|nice to hear|d
+好玩儿|hǎo wán r|fun|d
+真|zhēn|really; truly|d
+非常|fēi cháng|extremely|d
+有点儿|yǒu diǎn r|a bit (too …)|d
 不|bù|no; not|g
 的|de|’s (joins a describing word to a noun)|g
 了|le|marks a change or a finished action|g
@@ -908,11 +1054,22 @@ const WORDS=`我|wǒ|I; me|p
 怎么|zěn me|how|g
 怎么样|zěn me yàng|how is it? how about …?|g
 喂|wèi|hello (on the phone)|g
+也|yě|also; too|g
+还|hái|still; also|g
+再|zài|again|g
+正在|zhèng zài|in the middle of (doing)|g
+吧|ba|softens a suggestion (let’s …)|g
+不要|bú yào|don’t|g
+有的|yǒu de|some (but not all)|g
+有些|yǒu xiē|some; a few|g
 谢谢|xiè xie|thank you|h
 不客气|bú kè qi|you’re welcome|h
 对不起|duì bu qǐ|sorry|h
 没关系|méi guān xi|it doesn’t matter|h
-再见|zài jiàn|goodbye|h`.split('\n').map(l=>l.split('|'));
+再见|zài jiàn|goodbye|h
+你好|nǐ hǎo|hello|h
+请问|qǐng wèn|excuse me, may I ask|h
+没事|méi shì|it doesn’t matter; it’s nothing|h`.split('\n').map(l=>l.split('|'));
 
 /* ---------- each character on its own: character | pinyin | meaning ---------- */
 const G={};
@@ -945,7 +1102,7 @@ const G={};
 西|xī|west
 都|dōu|all
 读|dú|read aloud
-对|duì|correct; towards
+对|duì|correct; right
 起|qǐ|rise
 多|duō|many
 少|shǎo|few
@@ -1040,7 +1197,7 @@ const G={};
 书|shū|book
 水|shuǐ|water
 睡|shuì|sleep
-觉|jiào|sleep (in 睡觉)
+觉|jiào|sleep; feel (jué, in 觉得)
 说|shuō|speak
 四|sì|four
 岁|suì|year of age
@@ -1109,6 +1266,93 @@ const G={};
 扌|shǒu|hand, side form
 钅|jīn|metal, side form
 饣|shí|food, side form
+两|liǎng|two
+事|shì|matter; thing
+以|yǐ|by; with
+件|jiàn|counts clothes
+休|xiū|rest
+便|pián|cheap (in 便宜)
+元|yuán|yuan
+公|gōng|public
+到|dào|arrive
+包|bāo|wrap; bag
+千|qiān|thousand
+半|bàn|half
+卖|mài|sell
+只|zhī|counts animals
+可|kě|can; may
+司|sī|take charge of
+吧|ba|let’s …
+哥|gē|older brother
+唱|chàng|sing
+士|shì|gentleman; scholar
+外|wài|outside
+奶|nǎi|milk
+妹|mèi|younger sister
+孩|hái|child
+它|tā|it
+宜|yí|suitable
+市|shì|market; city
+常|cháng|often
+床|chuáng|bed
+弟|dì|younger brother
+得|de|links to how (in 觉得)
+忙|máng|busy
+息|xī|breath
+您|nín|you (polite)
+房|fáng|house; room
+找|zhǎo|look for
+文|wén|writing
+新|xīn|new
+早|zǎo|early
+晚|wǎn|late
+条|tiáo|strip
+歌|gē|song
+正|zhèng|straight; just now
+牛|niú|cow; ox
+玩|wán|play
+班|bān|shift; class
+男|nán|man
+病|bìng|illness
+白|bái|white
+百|bǎi|hundred
+真|zhēn|real
+知|zhī|know
+穿|chuān|wear
+第|dì|puts numbers in order
+给|gěi|give
+蛋|dàn|egg
+要|yào|want
+课|kè|lesson
+贵|guì|expensive
+超|chāo|super; go beyond
+边|biān|side
+还|hái|still
+道|dào|way; road
+问|wèn|ask
+间|jiān|space between
+雪|xuě|snow
+零|líng|zero
+非|fēi|not
+题|tí|topic; question
+饺|jiǎo|dumpling
+鸡|jī|chicken
+力|lì|strength
+免|miǎn|slip away; avoid
+彐|jì|a hand, sweeping
+未|wèi|not yet
+乃|nǎi|an old word: so, then
+匕|bǐ|spoon
+玉|yù|jade
+王|wáng|king
+巴|bā|long for
+亡|wáng|lost; gone
+戈|gē|spear
+广|guǎng|shelter; wide
+矢|shǐ|arrow
+自|zì|nose; self
+卜|bǔ|fortune-telling
+忄|xīn|heart, side form
 灬|huǒ|fire, bottom form
 阝|fù|town or hill`.split('\n').forEach(l=>{const[c,p,e]=l.split('|');G[c]=[p,e]});
 BLOCKS.forEach(b=>{if(!G[b.c])G[b.c]=[b.py,b.en]});
@@ -1147,29 +1391,62 @@ const COMBOS=[
 ['日 寸','时','0000111','The sun (日) moving inch (寸) by inch across the sky: time.'],
 ['人:亻 主','住','0011111','A person (亻) who is master (主) of a place: to live there.'],
 ['田 土','里','0000111','Fields (田) on the earth (土): a village, and now “inside”.'],
-['日 乍','昨','000011111','The sun (日) that has only just (乍) gone: yesterday, 昨天.']
+['日 乍','昨','000011111','The sun (日) that has only just (乍) gone: yesterday, 昨天.'],
+['女 未','妹','00011111','A girl (女) who is not yet (未) grown up: a younger sister. 未 wèi hints at the sound, mèi.'],
+['可 可','哥','0000011111','One 可 standing on top of another, like the taller child: an older brother. 可 kě hints at the sound, gē.'],
+['田 力','男','0000011','Strength (力) out in the field (田): in old farming days, that was the man’s job.'],
+['宀 匕','它','00011','A spoon (匕) left under a roof (宀): a thing, not a person. It.'],
+['你 心','您','00000001111','You (你), held above the heart (心): the polite way to say “you”.'],
+['口 巴','吧','0001111','A mouth (口) plus the sound of 巴 bā: ba, the soft ending in 走吧! Let’s go!'],
+['一 白','百','011111','One (一) on top of 白 bái, which lends its sound: bǎi, a hundred.'],
+['雨 令','零','0000000011111','Rain (雨) plus the sound of 令 lìng: a last few drops, almost nothing. Zero.'],
+['人:亻 牛','件','001111','A person (亻) counting oxen (牛) one by one. 件 counts clothes: 一件衣服.'],
+['口 八','只','00011','A mouth (口) on two little legs (八): the word for counting animals. 一只猫, one cat.'],
+['十 买','卖','00111111','Buy (买) with 十 on top turns into its opposite: sell.'],
+['西 女','要','000000111','It began as a drawing of a woman (女) with her hands on her hips. She knows what she wants.'],
+['手:扌 戈','找','0001111','A hand (扌) with a spear (戈), hunting about: look for.'],
+['夕 卜','外','00011','At dusk (夕) someone steps out to have their fortune told (卜): outside.'],
+['日 十','早','000011','The sun (日) has only just climbed above the post (十): early. 早上, early morning.'],
+['日 免','晚','00001111111','The sun (日) has slipped away (免): it’s late. 晚上, evening.'],
+['广 木','床','0001111','Wood (木) under a shelter (广): a bed. 起床 is to get out of it.'],
+['门 日','间','0001111','Sunlight (日) shining through the gap in a gate (门): the space between. 时间 is time.'],
+['人:亻 木','休','001111','A person (亻) leaning against a tree (木): time for a rest.'],
+['自 心','息','0000001111','自 was once a drawing of a nose. Air goes from the nose down to the heart (心): breathe, rest.'],
+['心:忄 亡','忙','000111','So much to do that your heart (忄) feels lost (亡): busy.'],
+['女 乃','奶','00011','Woman (女) plus the sound of 乃 nǎi: milk. 牛奶 is milk from a cow.'],
+['讠 果','课','0011111111','Speech (讠) that bears fruit (果): a lesson.'],
+['门 口','问','000111','A mouth (口) calling in at the gate (门): ask.'],
+['矢 口','知','00000111','Words fly from the mouth (口) as straight as an arrow (矢) when you know the answer. 知道, know.'],
+['口 玉','国','00111110','A piece of jade (玉), the treasure, safe inside its walls: a country. 中国 is China.'],
+['口 日 日','唱','00011112222','A mouth (口) beside two suns (日): singing from one day into the next.'],
+['王 元','玩','00001111','A king (王) has time to play. 元 yuán hints at the sound, wán.'],
+['雨 彐','雪','00000000111','Rain (雨) that you can scoop up with your hand (彐): snow.']
 ].map(([p,r,m,s])=>({p:p.split(' ').map(x=>x.split(':')),r,m,s}));
 
 /* ---------- families: part | name | hint | HSK 1 characters | picture it comes from ---------- */
 const FAM=[
-['亻','person','On the left: people, and what people do.','你他们什住做作候','人'],
-['口','mouth','On the left: things you do with your mouth, or sounds.','吃喝叫吗呢哪喂听','口'],
-['女','woman','Women and family.','她好妈姐','女'],
-['讠','speech','Speaking, words and language.','说话请谢认识读语谁',''],
-['木','tree','Things made of wood, and plants.','本杯机椅桌校样果','木'],
-['日','sun','Light, days and time.','明昨星时是','日'],
+['亻','person','On the left: people, and what people do.','你他们什住做作候件休便','人'],
+['口','mouth','On the left: things you do with your mouth, or sounds.','吃喝叫吗呢哪喂听吧唱','口'],
+['女','woman','Women and family.','她好妈姐妹奶','女'],
+['讠','speech','Speaking, words and language.','说话请谢认识读语谁课',''],
+['木','tree','Things made of wood, and plants.','本杯机椅桌校样果床条','木'],
+['日','sun','Light, days and time.','明昨星时是早晚','日'],
 ['月','moon or body','The moon, or a part of the body.','朋有服脑期','月'],
 ['氵','water','Three drops of water: liquids and rivers. 汉 was first the name of a river.','汉没漂','水'],
 ['艹','grass','Plants: tea, vegetables, fruit.','茶菜苹','艹'],
-['宀','roof','Under a roof: home, guests, writing.','字家客','宀'],
+['宀','roof','Under a roof: home, guests, writing.','字家客它宜','宀'],
 ['钅','metal','Metal things: coins and bells.','钱钟',''],
 ['灬','fire','Four flames along the bottom: heat.','点热','火'],
 ['阝','town or hill','On the right it was once a town, on the left a hill.','那哪都院',''],
-['心','heart','Feelings and thoughts.','想怎','心'],
+['心','heart','Feelings and thoughts. On the left it’s squeezed into 忄, as in 忙.','想怎您息忙','心'],
 ['目','eye','Looking, and closing your eyes to sleep.','看睡','目'],
-['扌','hand','Something done with the hand.','打','手'],
-['饣','food','Food and meals.','饭',''],
-['冫','ice','Two drops of ice: cold.','冷','']
+['扌','hand','Something done with the hand.','打找','手'],
+['饣','food','Food and meals.','饭饺',''],
+['冫','ice','Two drops of ice: cold.','冷',''],
+['门','gate','Gates, and what comes through them.','问间','门'],
+['雨','rain','Things that fall from the sky.','雪零','雨'],
+['辶','road','A foot on the road: moving along, and where you get to.','这边还道',''],
+['王','king or jade','Kings, and the jade they wore.','玩班现','']
 ];
 
 
@@ -1180,8 +1457,13 @@ const UNITS=[
  ['Sun, moon and time','Days, hours, weeks and the weather.'],
  ['Nature and food','Trees, fields, water and fire.'],
  ['Home and heart','Home, getting around, and how you feel.'],
- ['Words by sight','The rest of HSK 1, each with a picture of what it means.']];
-const UC=['#c8321f','#2f63d6','#a85400','#1f7a42','#b8235a','#6741d9'];
+ ['Words by sight','Everyday words, each with a picture of what it means.'],
+ ['People around you','From here on: the words the new HSK 1 exam added. First, brothers, sisters and everyone else.'],
+ ['Shopping and pointing','Bigger numbers, prices, this one and that one, here and there.'],
+ ['Through the day','From early morning to late at night, with three meals and a rest.'],
+ ['School and work','Lessons, questions, jobs and how you get there.'],
+ ['Fun, and feeling ill','Songs, films and games, then a trip to the doctor.']];
+const UC=['#c8321f','#2f63d6','#a85400','#1f7a42','#b8235a','#6741d9','#00707f','#8f4a00','#3b55b8','#456f12','#a0306a'];
 const LEVELS=[
  ['big',0,'Big and small','Meet a person, then make them big and small.','人大小','太少','我 你 不 很 什么'],
  ['family',0,'Family','Women and children, and your first picture sums.','女子儿','好他她','儿子 女儿 爸爸 小姐 谁'],
@@ -1200,7 +1482,21 @@ const LEVELS=[
  ['heart',4,'Heart and mind','Think, love, like and sleep.','心','想睡','睡觉 喜欢 爱 高兴 怎么 怎么样 认识'],
  ['this',5,'This and that','Point at things: this, that, in front, behind.','','','这 那 哪 哪儿 前面 后面 东西 书 狗 猫 都','狗'],
  ['school',5,'At school','Teachers and classmates, reading and writing.','','','老师 同学 学习 说 读 写 会 能 工作 做','老师'],
- ['phone',5,'On the phone','Screens, calls, and saying sorry.','','','电脑 电视 电影 打电话 喂 请 对不起 没关系 了','电视']
+ ['phone',5,'On the phone','Screens, calls, and saying sorry.','','','电脑 电视 电影 打电话 喂 请 对不起 没关系 了','电视'],
+ ['them',6,'You, them and it','Say hello, and talk about everyone else.','','它您吧','你好 你们 他们 她们 它们 大家 也 女士','大家'],
+ ['kin',6,'Brothers and sisters','Chinese has a different word for older and younger.','','哥妹男','哥哥 姐姐 弟弟 妹妹 孩子 家人 男朋友 女朋友','哥哥'],
+ ['hundred',7,'Bigger numbers','Hundreds, thousands, halves, and new ways to count.','','百零件只','两 千 半 一半 第 元','百'],
+ ['prices',7,'Buying and selling','Cheap or expensive, and what you’re looking for.','','卖要找','贵 便宜 新 店 超市 给 一点儿 不要','超市'],
+ ['which',7,'This one, that one','Point at one thing, or a few.','','','这个 那个 哪个 这些 那些 哪些 一些 有些 有的 再','这个'],
+ ['here',7,'Here and there','Near, far, outside, before and after.','','外','这儿 这里 那儿 那里 哪里 边 这边 那边 外边 前 后','这儿'],
+ ['early',8,'Early and late','Get up, see the day through, and look back a year.','','早晚床','早上 晚上 白天 起床 去年 今年 明年','早上'],
+ ['rest',8,'Busy, then resting','Hours, Sundays, and what you’re doing right now.','','间休息忙','时间 小时 休息 星期日 星期天 正在 还','休息'],
+ ['meals',8,'Three meals a day','Breakfast, lunch and dinner, and what’s on the plate.','','奶','饭 早饭 午饭 晚饭 鸡蛋 牛奶 面包 面条儿 包子 饺子 好吃','早饭'],
+ ['class',9,'In class','Ask a question, and find out who knows.','','课问知国','上课 下课 问题 知道 学 中文 汉字 对','课'],
+ ['grades',9,'Three kinds of school','Small, middle and big: 小学, 中学, 大学.','','','小学 中学 大学 小学生 中学生 大学生 小朋友 上学 读书 说话','大学'],
+ ['work',9,'Going to work','Drive or take the train, then home to cook.','','','公司 上班 下班 开车 火车 到 事 没事 房间 做饭 觉得','公司'],
+ ['fun',10,'Songs, films and games','Good to eat, good to watch, good to hear: all start with 好.','','唱玩','歌 好听 好看 好玩儿 电影院 书店 手机 电话 真 非常','唱'],
+ ['ill',10,'Snow and a cold','Wrap up warm, or go and see the doctor.','','雪','病 生病 看病 穿 有点儿 听见 见 请问 可以 一下','病']
 ].map(([id,u,t,d,p,c,w,th])=>({id,u,t,d,th:th||p[0]||c[0],
  items:[...p].map(k=>({t:'p',k})).concat([...c].map(k=>({t:'c',k})),w.split(' ').filter(Boolean).map(k=>({t:'w',k})))}));
 
@@ -1260,8 +1556,8 @@ let PX={sc:{},as:{}};
 const scB=k=>PX.sc[k]||PX.sc[PX.as[k]]||'';
 const scn=(k,lab)=>scB(k)?`<svg class="scn" viewBox="0 0 400 300" ${lab?`role="img" aria-label="Picture: ${esc(lab)}"`:'aria-hidden="true"'}>${scB(k)}</svg>`:k in BI?`<span class="scn sq">${ill(k)}</span>`:'';
 /* words whose picture is clear enough to be the whole question, and pairs too alike to offer together */
-const CONC=new Set('一 二 三 四 五 六 七 八 九 十 儿子 女儿 谢谢 再见 喝 听 看 吃 钱 上午 中午 下午 分钟 星期 下雨 学生 医生 茶 菜 杯子 桌子 椅子 坐 米饭 水果 苹果 饭店 热 冷 家 衣服 学校 飞机 中国 北京 医院 商店 睡觉 高兴 爱 书 狗 猫 老师 写 电脑 电视 电影'.split(' '));
-const NEAR=['水果 苹果','吃 菜','米饭 饭店','学生 老师 学校','医生 医院','看 书','书 写','喝 茶','饭店 商店','电视 电影 电脑'].map(x=>x.split(' '));
+const CONC=new Set('一 二 三 四 五 六 七 八 九 十 儿子 女儿 谢谢 再见 喝 听 看 吃 钱 上午 中午 下午 分钟 星期 下雨 学生 医生 茶 菜 杯子 桌子 椅子 坐 米饭 水果 苹果 饭店 热 冷 家 衣服 学校 飞机 中国 北京 医院 商店 睡觉 高兴 爱 书 狗 猫 老师 写 电脑 电视 电影 车 火车 开车 手机 鸡蛋 牛奶 面包 包子 饺子 超市 书店 房间 起床 做饭 生病 唱 歌 雨 雪'.split(' '));
+const NEAR=['水果 苹果','吃 菜','米饭 饭店','学生 老师 学校','医生 医院','看 书','书 写','喝 茶','饭店 商店 超市 书店','电视 电影 电脑','手机 电话','面包 包子 饺子','车 火车 开车','唱 歌 听','雨 雪','起床 睡觉','生病 医生 医院','做饭 米饭','房间 睡觉 起床','牛奶 杯子','下雨 天气'].map(x=>x.split(' '));
 const conP=(arr,k)=>arr.filter(x=>CONC.has(x)&&scB(x)&&x.length===k.length&&!NEAR.some(g=>g.includes(x)&&g.includes(k)));
 const revH=(k,py,en)=>`<div${k&&scn(k)?` class="rvw">${scn(k)}`:'>'}<div><p class="bigpy">${py}</p>${en?`<p>${en}</p>`:''}</div></div>`;
 async function loadPics(){try{const r=await fetch('pics.json');if(!r.ok)throw new Error(r.status);const j=await r.json();
@@ -1365,6 +1661,7 @@ $('#pinfo').addEventListener('click',e=>{const t=e.target.closest('button');if(!
  else if(a==='know')setKnown(b.c,!known(b.c))});
 
 /* ----- Combine ----- */
+$('#tofam').addEventListener('click',()=>{const h=$('#famh');h.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});$('h2',h).focus({preventScroll:true})});
 function renderCombine(){
  $('#eqs').innerHTML=COMBOS.map((q,i)=>{const parts=q.p.map(([b,alt],j)=>{const isB=b in BI;
    return `<figure class="pt" style="--pc:${PC[j]}">${isB?`<button class="tile" data-pic="${b}" aria-label="See the picture for ${b}">${ill(b)}</button>`:`<span class="tile">${glyph(b,PC[j])}</span>`}<figcaption><span class="zh" style="color:${PC[j]}">${alt||b}</span><br>${esc(G[b]?.[1]||'')}</figcaption></figure>`}).join('<span class="op" aria-hidden="true">+</span>');
@@ -1389,7 +1686,7 @@ const links=c=>{let s='';if(c in BI)s+=`<button class="lk" data-pic="${c}">See t
  if(c in CI)s+=`<button class="lk" data-combo="${CI[c]}">How it’s built ${IC.next}</button>`;
  const f=FAM.findIndex(f=>f[3].includes(c));if(f>=0)s+=`<button class="lk" data-fam="${f}">The ${FAM[f][0]} family ${IC.next}</button>`;return s};
 function selWord(i,scroll){S.w=i;const w=WORDS[i],syl=w[1].split(' ');
- $('#wspot').innerHTML=`<div>${scn(w[0],w[2])}<p class="wzh">${w[0]}</p><p class="bigpy">${pyH(w[1])}</p><h2 class="en">${esc(w[2])}</h2><p class="mut">${TOP[w[3]]} · word ${i+1} of ${WORDS.length} · level ${LV[w[0]]+1}</p>
+ $('#wspot').innerHTML=`<div>${scn(w[0],w[2])}<p class="wzh">${w[0]}</p><p class="bigpy">${pyH(w[1])}</p><h2 class="en">${esc(w[2])}</h2><p class="mut">${TOP[w[3]]} · word ${i+1} of ${WORDS.length} · level ${LV[w[0]]+1}${OLDW.has(w[0])?' · only on the old exam list':''}</p>
  <div class="acts"><button class="btn pri" data-act="say">${IC.say} Listen</button><button class="btn" data-act="anim">${IC.play} Stroke order</button><button class="btn" data-act="know" data-k="${w[0]}" aria-pressed="${known(w[0])}">${IC.ok} I know this</button></div></div>
  <div><h3 class="sm" style="margin-top:6px">Character by character</h3><div class="bd">${[...w[0]].map((c,j)=>`<div class="bc"><button class="bt" data-j="${j}" aria-label="Stroke order for ${c}">${glyph(c)}<span class="wbx"></span></button><div><p class="py">${pyH(syl[j]||G[c][0])}</p><p><b>${esc(G[c]?.[1]||'')}</b></p><p>${links(c)}</p></div></div>`).join('')}</div></div>`;
  $$('.wc').forEach(c=>c.setAttribute('aria-current',+c.dataset.w===i));if(scroll)top($('#wspot'))}
@@ -1416,7 +1713,9 @@ const PL=(arr,k,set='keys')=>{if(S.pool!=='mine')return arr;const M=mine(),r=arr
  if(!poolWarn++)toast('Finish a level or two first. Until then, you’re practising everything.');return arr};
 const pw=(arr,k)=>{const un=arr.filter(x=>!known(k(x))&&k(x)!==last);const all=arr.filter(x=>k(x)!==last);const it=pick(un.length&&Math.random()<.75?un:all);last=k(it);return it};
 const toks=s=>String(s).toLowerCase().replace(/\(.*?\)/g,'').split(/[;,]/).map(x=>x.trim()).filter(Boolean);
-const clash=(a,b)=>{const A=toks(a);return toks(b).some(x=>A.includes(x))};
+/* meanings too close to be fair rivals: "very" and "really", "student" and "university student" */
+const SAME=['very=really=truly=extremely=too','want=want to=need','work=job=go to work=be at work','ms=miss=lady=young lady','student=primary school pupil','student=secondary school student','student=university student','school=primary school','school=secondary school','school=university','front=in front=before','back=behind=after','day=day of the month','speak=talk=say','rice=cooked rice=meal','read=read aloud=read books','a little=a bit=few','some=a few=few','play=have fun=fun','vehicle=car=taxi','not=don’t=not have','telephone=phone call=make a phone call=mobile phone','home=house','hour=o’clock=time','shop=bookshop','shop=supermarket','see=look','illness=be ill=see a doctor','doctor=see a doctor','hear=listen'].map(g=>g.split('='));
+const clash=(a,b)=>{const A=toks(a),B=toks(b);return B.some(x=>A.includes(x))||SAME.some(g=>A.some(x=>g.includes(x))&&B.some(x=>g.includes(x)))};
 const okD=(x,ans,mean)=>x!==ans&&!clash(mean(x),mean(ans));
 const opts=(all,ans,mean=x=>x)=>shuffle([ans,...shuffle([...new Set(all)].filter(x=>okD(x,ans,mean))).slice(0,3)]);
 /* distractors from what the learner has met so far, topped up from everything */
@@ -1458,6 +1757,8 @@ $('#qcard').addEventListener('click',e=>{const t=e.target.closest('button');if(!
 /* ---------- the guided path ---------- */
 const WI={};WORDS.forEach((w,i)=>WI[w[0]]=i);
 const blk=c=>BLOCKS[BI[c]],cmb=c=>COMBOS[CI[c]],wrd=k=>WORDS[WI[k]];
+/* four words that were on the old 150-word list but not on the new one */
+const OLDW=new Set(['前面','后面','北京','小姐']);
 const LV={};LEVELS.forEach((L,i)=>L.items.forEach(it=>{if(!(it.k in LV))LV[it.k]=i}));
 /* every picture, sum and word sits in exactly one level, and a sum's pictures come no later than the sum */
 {const bad=[],seen={};LEVELS.forEach((L,i)=>L.items.forEach(it=>{if(it.k in seen)bad.push('twice '+it.k);seen[it.k]=i;
@@ -1510,7 +1811,7 @@ function togglePop(i){const o=$('#pop');if(o)o.remove();$$('#pmap .nb').forEach(
  drawPaths();$('#pop').scrollIntoView({behavior:rm?'auto':'smooth',block:'nearest'})}
 function renderSide(){const c=curLevel(),L=LEVELS[c],n=doneN(),el=$('#pside');el.classList.toggle('fresh',!n);
  const due=fcDue().length;el.innerHTML=`<div class="pcard">${L?`<p class="kick">${n?'Up next':'Start here'}</p><h2>Level ${c+1} · ${esc(L.t)}</h2><p>${esc(L.d)}</p><button class="btn pri" data-ls="${c}">${IC.play} ${n?'Continue':'Start'} with level ${c+1}</button>`
-  :`<p class="kick">Path complete</p><h2>That’s all of HSK 1</h2><p>Keep it fresh in Practise, or go back for three stars on every level.</p><a class="btn pri" href="#practise">Practise</a>`}
+  :`<p class="kick">Path complete</p><h2>That’s all of the new HSK 1</h2><p>Keep it fresh in Practise, or go back for three stars on every level.</p><a class="btn pri" href="#practise">Practise</a>`}
  ${due?`<a class="btn" style="margin-top:10px" href="#cards">${IC.flip} Flash cards: ${due} due today</a>`:''}
  <div class="pstats"><div><b>${n} / ${LEVELS.length}</b>levels done</div><div><b>${starN()} / ${LEVELS.length*3}</b>stars</div><div><b>${BLOCKS.filter(b=>known(b.c)).length} / ${BLOCKS.length}</b>pictures learned</div><div><b>${WORDS.filter(w=>known(w[0])).length} / ${WORDS.length}</b>words learned</div></div></div>
  <div class="pcard" id="stkcard">${streakH()}</div>
@@ -1609,7 +1910,7 @@ function resH(){const r=LS.res,i=LS.i,L=LEVELS[i],nx=LEVELS[i+1],pct=Math.round(
  const conf=r.pass&&!rm?`<div class="confetti" aria-hidden="true">${Array.from({length:64},()=>`<i style="--l:${(Math.random()*100).toFixed(1)}%;--c:${pick(['#e03a26','#ffc23c','#2f63d6','#22894a','#d6336c','#f08a24'])};--s:${6+Math.random()*7|0}px;--d:${(2.2+Math.random()*1.8).toFixed(2)}s;--w:${(Math.random()*.6).toFixed(2)}s;--dx:${(Math.random()*240-120)|0}px;--r:${(Math.random()*1800-900)|0}deg"></i>`).join('')}</div>`:'';
  const head=!r.pass?'Nearly there':r.all?'You finished the path!':r.stars===3?'Perfect!':'Level complete!';
  let extra='';if(r.test&&r.pass&&i>0)extra+=`<p class="note">You skipped ahead. Levels 1 to ${i} are marked as done, so you can go back to them any time.</p>`;
- if(r.all)extra+=`<p class="note">That’s every HSK 1 word: all 32 pictures, 33 picture sums and 149 words. Keep them fresh in Practise.</p>`;else if(r.unit)extra+=`<p class="note">Unit ${L.u+1} is done: ${esc(UNITS[L.u][0])}.</p>`;
+ if(r.all)extra+=`<p class="note">That’s every word in the new HSK 1 exam, with all ${BLOCKS.length} pictures and ${COMBOS.length} picture sums. Keep them fresh in Practise.</p>`;else if(r.unit)extra+=`<p class="note">Unit ${L.u+1} is done: ${esc(UNITS[L.u][0])}.</p>`;
  if(r.first)extra+=`<p class="mut">These ${L.items.length} cards are now in your <a href="#cards" style="color:inherit">flash card piles</a>.</p>`;
  const miss=r.missed.length?`<h3 class="sm">${r.pass?'Worth another look':'Look at these again'}</h3><div class="mchips">${r.missed.map(k=>`<button class="mchip" data-l="say" data-t="${sayOf(k)}"><span class="zh">${k}</span>${esc(meanOf(k))}</button>`).join('')}</div>`:'';
  const sy=r.first?STORIES.findIndex(x=>x.lv===i+1):-1;
@@ -1756,12 +2057,76 @@ const STORIES=[
 {id:'letter',lv:18,zh:'小雨 ， 你好 ！',en:'A letter from Beijing',p:['写','北京','热'],s:[
  ['小雨 ， 你好 ！ 我 现在 在 北京 学习 。','Hello, Xiao Yu! I’m studying in Beijing now.'],['我 住 在 学校 里 ， 学校 后面 有 山 ， 很 漂亮 。','I live at the school. There are mountains behind it, and it’s very pretty.'],['八月 的 北京 太 热 了 ， 我 喝 很 多 水 。','Beijing in August is too hot! I drink lots of water.'],['昨天 我 认识 了 一 个 中国 朋友 ， 他 叫 小马 。','Yesterday I made a Chinese friend. His name is Xiao Ma.'],
  ['小马 请 我 去 他 家 吃饭 ， 他 妈妈 做 了 很 多 菜 。','Xiao Ma invited me to his home for a meal, and his mum made lots of dishes.'],['小马 说 ： “ 你 的 汉语 很 好 ！ ” 我 很 高兴 。','Xiao Ma said, “Your Chinese is very good!” I was really happy.'],['你 怎么样 ？ 你 的 猫 好 吗 ？','How are you? Is your cat well?'],['我 想 你 了 。 再见 ！','I miss you. Goodbye!'],['天明','Tian Ming']],
- q:[['天明 住 在 哪儿 ？','Where does Tian Ming live?',['学校 里','饭店 里','朋友 家'],0],['谁 请 天明 吃饭 ？','Who invited Tian Ming for a meal?',['小雨','老师','小马'],2]]}];
+ q:[['天明 住 在 哪儿 ？','Where does Tian Ming live?',['学校 里','饭店 里','朋友 家'],0],['谁 请 天明 吃饭 ？','Who invited Tian Ming for a meal?',['小雨','老师','小马'],2]]},
+{id:'hello',lv:19,zh:'大家 好 ！',en:'Tea for everyone',p:['女士','狗','大家'],w:['boy','woman'],s:[
+ ['女士 ， 您 好 ！ 请 坐 。','Hello, madam! Please sit down.',0],['谢谢 ！ 你 叫 什么 名字 ？','Thank you! What’s your name?',1],['我 叫 小山 。 您 喝 茶 吗 ？','I’m Xiao Shan. Would you like some tea?',0],['好 ， 谢谢 你 ！ 她们 是 谁 ？','Yes, thank you! And who are they?',1],
+ ['她们 是 我 的 同学 ， 我们 都 很 喜欢 狗 。','They’re my classmates. We all love dogs.',0],['它们 都 是 你 的 狗 吗 ？','Are they all your dogs?',1],['是 。 大 的 叫 小小 ， 它 也 想 喝 茶 ！','Yes. The big one is called Xiaoxiao, and it wants some tea too!',0],['好 ， 大家 都 喝 茶 吧 ！','OK, tea for everyone, then!',1]],
+ q:[['女士 喝 什么 ？','What does the lady drink?',['水','茶','她 不 喝'],1],['谁 也 想 喝 茶 ？','Who else wants tea?',['小小','猫','老师'],0]]},
+{id:'family5',lv:20,zh:'弟弟 和 猫',en:'My brother and the cat',p:['弟弟','姐姐','猫'],s:[
+ ['我 叫 小雨 ， 我 家 有 五 口 人 ： 爸爸 、 妈妈 、 姐姐 、 弟弟 和 我 。','I’m Xiao Yu. There are five people in my family: Dad, Mum, my older sister, my younger brother and me.'],['我 没有 哥哥 ， 也 没有 妹妹 。','I don’t have an older brother, or a younger sister.'],['姐姐 有 一 个 男朋友 ， 他 很 喜欢 孩子 ， 他 和 弟弟 是 好 朋友 。','My sister has a boyfriend. He loves children, and he and my brother are good friends.'],
+ ['弟弟 八 岁 。 他 说 ： “ 我 也 想 有 一 个 女朋友 ！ ”','My brother is eight. He said, “I’d like to have a girlfriend too!”'],['大家 都 说 ： “ 你 太 小 了 ！ ”','Everyone said, “You’re too young!”'],['弟弟 说 ： “ 好 吧 ， 我 有 猫 。 ”','He said, “Fine. I’ve got the cat.”'],['我 很 爱 我 的 家人 。','I love my family.']],
+ q:[['谁 有 男朋友 ？','Who has a boyfriend?',['小雨','姐姐','妈妈'],1],['弟弟 几 岁 ？','How old is the brother?',['五 岁','六 岁','八 岁'],2]]},
+{id:'twocats',lv:21,zh:'两 只 猫',en:'Two cats',p:['只','两','件'],s:[
+ ['我 家 有 两 只 猫 ， 大 的 九 岁 ， 小 的 一 岁 半 。','I have two cats. The big one is nine, and the little one is one and a half.'],['今天 我 去 商店 买 衣服 。','Today I went to the shop to buy clothes.'],['有 一 件 衣服 很 漂亮 ， 一 千 元 ！ 我 没有 买 。','There was a beautiful one for 1,000 yuan! I didn’t buy it.'],
+ ['我 买 了 两 件 衣服 ， 一 件 一 百 元 ， 一 件 一 百 零 八 元 。','I bought two things to wear, one for 100 yuan and one for 108.'],['我 回 家 的 时候 ， 猫 在 桌子 上 。 桌子 上 的 菜 ， 它们 吃 了 一半 ！','When I got home, the cats were on the table. They had eaten half the food!'],['第一 ， 我 的 菜 太 少 了 。 第二 ， 猫 很 高兴 。','First, I don’t have much dinner left. Second, the cats are very happy.']],
+ q:[['小 的 猫 几 岁 ？','How old is the little cat?',['一 岁 半','两 岁','九 岁'],0],['猫 吃 了 多少 菜 ？','How much of the food did the cats eat?',['没有 吃','一半','都 吃 了'],1]]},
+{id:'apples',lv:22,zh:'便宜 一点儿 吧 ！',en:'A little cheaper?',p:['卖','苹果','超市'],w:['woman','man'],s:[
+ ['你好 ！ 你 要 买 什么 ？','Hello! What would you like to buy?',0],['我 要 买 苹果 。 多少 钱 ？','I’d like some apples. How much are they?',1],['十 块 钱 五 个 。','Five for ten yuan.',0],['太 贵 了 ！ 便宜 一点儿 吧 ！','That’s too expensive! Make it a little cheaper!',1],['好 ， 十 块 钱 六 个 。','All right, six for ten yuan.',0],
+ ['超市 的 苹果 很 便宜 ， 十 块 钱 八 个 ！','The apples at the supermarket are cheap: eight for ten yuan!',1],['超市 的 苹果 太 小 了 。 你 看 ， 我 卖 的 苹果 很 大 ！','The supermarket’s apples are too small. Look how big the ones I sell are!',0],['好 吧 ， 我 要 六 个 。 给 你 钱 。','OK then, I’ll take six. Here’s the money.',1],['谢谢 ！ 你 要 茶 吗 ？ 我们 店 的 茶 也 很 好 。','Thank you! Would you like some tea? Our shop’s tea is good too.',0],['不 要 ， 谢谢 ！ 再见 ！','No, thank you! Goodbye!',1]],
+ q:[['他 买 了 几 个 苹果 ？','How many apples does he buy?',['五 个','六 个','八 个'],1],['哪儿 的 苹果 很 小 ？','Where are the apples small?',['超市','学校','我们 店'],0]]},
+{id:'thisone',lv:23,zh:'你 想 买 哪个 ？',en:'Which one would you like?',p:['这个','衣服','杯子'],w:['girl','woman'],s:[
+ ['妈妈 ， 你 看 ， 这些 衣服 很 漂亮 ！','Mum, look, these clothes are really pretty!',0],['是 ， 有的 很 便宜 ， 有的 太 贵 了 。','Yes. Some are cheap, and some are too expensive.',1],['我 喜欢 这 件 。 你 呢 ？','I like this one. How about you?',0],['我 喜欢 那 件 ， 那 件 也 很 便宜 。','I like that one, and it’s cheap too.',1],
+ ['你 看 那些 杯子 ！ 你 想 买 哪个 ？','Look at those cups! Which one would you like?',0],['我 要 这个 小 的 。 不 ， 我 要 两 个 ！','I want this little one. No, I want two!',1],['我们 再 买 一些 茶 吧 ！','Let’s buy some more tea too!',0],['好 ， 家 里 的 茶 太 少 了 。','Good idea, there’s hardly any tea at home.',1]],
+ q:[['妈妈 要 几 个 杯子 ？','How many cups does Mum want?',['一 个','两 个','三 个'],1],['家 里 的 什么 太 少 了 ？','What is there too little of at home?',['茶','水果','衣服'],0]]},
+{id:'lostcat',lv:24,zh:'猫 在 哪里 ？',en:'Where is the cat?',p:['找','外边','猫'],s:[
+ ['我 的 猫 呢 ？ 我 在 家 里 找 它 。','Where’s my cat? I look for it at home.'],['它 不 在 椅子 上 ， 也 不 在 桌子 下 。','It isn’t on the chair, and it isn’t under the table either.'],['我 去 外边 找 。 这边 没有 ， 那边 也 没有 。','I go outside to look. Not on this side, and not on that side either.'],['我 看见 一 个 女士 ， 说 ： “ 您 好 ！ 您 看见 我 的 猫 了 吗 ？ ”','I see a lady and say, “Hello! Have you seen my cat?”'],
+ ['她 说 ： “ 那里 有 很 多 猫 ， 你 去 看看 吧 ！ ”','She says, “There are lots of cats over there. Go and have a look!”'],['我 去 那儿 看 ， 有 五 只 猫 ， 都 不 是 我 的 。','I go there to look. There are five cats, and none of them is mine.'],['我 回 家 ， 看见 猫 在 我 的 新 衣服 里 睡觉 。','I go home and see the cat asleep in my new clothes.'],['你 在 这儿 ！','There you are!']],
+ q:[['那里 有 几 只 猫 ？','How many cats are there over there?',['三 只','五 只','八 只'],1],['我 的 猫 在 哪里 ？','Where is my cat?',['桌子 下','外边','衣服 里'],2]]},
+{id:'mornings',lv:25,zh:'去年 和 今年',en:'Last year and this year',p:['起床','白天','晚上'],s:[
+ ['去年 我 是 学生 。 白天 我 学习 ， 晚上 看 电影 ， 十二 点 睡觉 。','Last year I was a student. I studied in the daytime, watched films in the evening and went to sleep at twelve.'],['早上 我 不 想 起床 ， 我 太 爱 我 的 床 了 ！','In the morning I didn’t want to get up. I loved my bed too much!'],['今年 我 在 医院 工作 ， 早上 五 点 起床 。','This year I work in a hospital, and I get up at five in the morning.'],
+ ['太 早 了 ！ 外边 很 冷 ， 也 没有 人 。','It’s so early! It’s cold outside, and there’s nobody about.'],['妈妈 说 ： “ 起床 吧 ， 太 晚 了 ！ ”','Mum says, “Up you get, it’s late!”'],['晚上 九 点 ， 我 在 床 上 睡觉 。','By nine in the evening, I’m asleep in bed.'],['明年 呢 ？ 明年 我 想 在 家 工作 ！','And next year? Next year I’d like to work from home!']],
+ q:[['今年 我 几 点 起床 ？','What time do I get up this year?',['五 点','九 点','十二 点'],0],['去年 晚上 我 做 什么 ？','What did I do in the evenings last year?',['工作','看 电影','学习'],1]]},
+{id:'sunday',lv:26,zh:'你 还 在 工作 ？',en:'Still working?',p:['忙','星期天','休息'],w:['man','woman'],s:[
+ ['喂 ， 你 在 做 什么 ？','Hello, what are you doing?',0],['我 正在 工作 ， 今天 很 忙 。','I’m working. It’s a busy day.',1],['今天 是 星期天 ， 你 还 在 工作 ？','It’s Sunday, and you’re still working?',0],['是 ， 我 早上 七 点 来 的 ， 工作 了 八 个 小时 ！','Yes. I came in at seven this morning, and I’ve worked for eight hours!',1],
+ ['你 太 忙 了 ， 休息 休息 吧 ！','You’re too busy. Have a rest!',0],['现在 没有 时间 。','I don’t have time right now.',1],['晚上 呢 ？ 晚上 你 有 时间 吗 ？ 我们 去 饭店 吃 吧 。','What about this evening? Are you free? Let’s go to a restaurant.',0],['好 ！ 七 点 ， 怎么样 ？','Great! How about seven o’clock?',1],['好 ， 再见 ！','OK, bye!',0]],
+ q:[['她 工作 了 几 个 小时 ？','How many hours has she worked?',['七 个','八 个','九 个'],1],['晚上 他们 去 哪儿 ？','Where are they going this evening?',['饭店','商店','医院'],0]]},
+{id:'dumplings',lv:27,zh:'妈妈 的 饺子',en:'Mum’s dumplings',p:['早饭','饺子','狗'],s:[
+ ['早上 七 点 ， 我 吃 早饭 ： 一 个 鸡蛋 和 两 个 包子 。','At seven in the morning I have breakfast: an egg and two steamed buns.'],['妹妹 不 喜欢 包子 ， 她 吃 面包 ， 喝 牛奶 。','My little sister doesn’t like buns. She has bread and milk.'],['中午 ， 爸爸 在 外边 吃 午饭 ， 他 吃 了 面条儿 。','At noon Dad ate lunch out. He had noodles.'],
+ ['晚饭 是 妈妈 做 的 饺子 。 太 好吃 了 ， 我 吃 了 二十 个 ！','Dinner was Mum’s dumplings. They were so good that I ate twenty!'],['小小 也 想 吃 。 它 看看 我 ， 看看 饺子 。','Xiaoxiao wants some too. It looks at me, then at the dumplings.'],['好 吧 ， 给 你 一 个 ！','Oh, all right, here’s one for you!']],
+ q:[['妹妹 早上 喝 什么 ？','What does the sister drink in the morning?',['茶','牛奶','水'],1],['晚饭 吃 什么 ？','What’s for dinner?',['面条儿','包子','饺子'],2]]},
+{id:'inclass',lv:28,zh:'我 有 一 个 问题',en:'I have a question',p:['上课','问题','休息'],w:['woman','boy'],s:[
+ ['大家 好 ！ 现在 上课 。 今天 我们 学 汉字 。','Hello, everyone! Let’s begin the class. Today we’re learning characters.',0],['这个 字 怎么 读 ？ 谁 知道 ？','How do you read this character? Who knows?',0],['我 知道 ！ 是 “ 休 ” ， “ 休息 ” 的 “ 休 ” 。','I know! It’s “xiū”, the one in “xiūxi”, to rest.',1],['对 ！ 你们 看 ， 这边 是 “ 人 ” ， 那边 是 “ 木 ” 。','That’s right! Look: on this side is “person”, and on that side is “tree”.',0],
+ ['老师 ， 我 有 一 个 问题 。','Teacher, I have a question.',1],['好 ， 你 问 吧 。','Good, go ahead and ask.',0],['我们 几 点 下课 ？ 我 也 想 休息 ！','What time does class finish? I want a rest too!',1],['现在 九 点 五十 分 ， 我们 十 点 下课 。','It’s nine fifty now. We finish at ten.',0]],
+ q:[['今天 他们 学 什么 ？','What are they learning today?',['汉字','电脑','做 菜'],0],['他们 几 点 下课 ？','What time does the class finish?',['九 点','十 点','十一 点'],1]]},
+{id:'quiet',lv:29,zh:'上课 不要 说话',en:'No talking in class',p:['大学生','小学生','说话'],s:[
+ ['我 叫 天明 ， 今年 二十一 岁 ， 是 大学生 。','I’m Tian Ming. I’m twenty-one this year, and I’m at university.'],['我 家 有 三 个 孩子 ， 都 在 上学 。 妹妹 是 中学生 ， 弟弟 是 小学生 。','There are three children in my family, all still studying. My sister is at secondary school, and my brother is at primary school.'],['我 的 大学 在 北京 ， 很 大 ， 也 很 漂亮 。','My university is in Beijing. It’s big, and pretty too.'],['妹妹 爱 读书 ， 她 也 想 上 大学 。','My sister loves reading, and she wants to go to university too.'],
+ ['弟弟 在 小学 有 很 多 朋友 ， 上课 的 时候 ， 他 喜欢 说话 。','My brother has lots of friends at primary school, and he likes talking in class.'],['老师 说 ： “ 小朋友 ， 上课 的 时候 不要 说话 ！ ”','His teacher said, “Now then, no talking in class!”'],['弟弟 说 ： “ 老师 ， 您 也 在 说话 ！ ”','My brother said, “But you’re talking too!”']],
+ q:[['谁 是 中学生 ？','Who is at secondary school?',['天明','妹妹','弟弟'],1],['上课 的 时候 ， 弟弟 喜欢 做 什么 ？','What does the brother like to do in class?',['读书','睡觉','说话'],2]]},
+{id:'lasttrain',lv:30,zh:'没有 火车 了',en:'No more trains',p:['火车','公司','开车'],s:[
+ ['爸爸 在 一 个 大 公司 上班 。','Dad works at a big company.'],['他 早上 六 点 起床 ， 坐 火车 去 北京 ， 八 点 半 到 公司 。','He gets up at six, takes the train to Beijing and gets to the office at half past eight.'],['昨天 爸爸 很 忙 ， 有 很 多 事 要 做 。 下班 的 时候 ， 没有 火车 了 ！','Yesterday Dad was busy, with a lot to do. By the time he finished, there were no more trains!'],['妈妈 开车 去 找 他 。','Mum drove out to find him.'],
+ ['爸爸 说 ： “ 对不起 ， 太 晚 了 ！ ” 妈妈 说 ： “ 没事 ， 我们 回 家 吃饭 吧 。 ”','Dad said, “Sorry, it’s so late!” Mum said, “It doesn’t matter, let’s go home and eat.”'],['他们 到 家 的 时候 ， 弟弟 在 房间 里 学习 ， 我 正在 做饭 。','When they got home, my brother was studying in his room, and I was cooking.'],['弟弟 觉得 我 做 的 饭 不 好吃 ， 爸爸 觉得 很 好吃 ！','My brother didn’t like my cooking. Dad thought it was delicious!']],
+ q:[['爸爸 怎么 去 公司 ？','How does Dad get to work?',['坐 火车','坐 飞机','开车'],0],['昨天 谁 开车 了 ？','Who drove yesterday?',['爸爸','妈妈','弟弟'],1]]},
+{id:'singing',lv:31,zh:'星期六 去 哪儿 玩 ？',en:'Where shall we go on Saturday?',p:['唱','电影院','手机'],w:['girl','boy'],s:[
+ ['星期六 你 想 去 哪儿 玩 ？','Where do you want to go on Saturday?',0],['我们 去 电影院 吧 ， 有 一 个 新 电影 ， 非常 好看 ！','Let’s go to the cinema. There’s a new film, and it’s really good!',1],['我 昨天 看 了 那个 电影 。 我们 去 唱 歌 ， 怎么样 ？','I saw that film yesterday. How about we go singing?',0],['我 不 会 唱 歌 ！','I can’t sing!',1],
+ ['我 觉得 你 唱 的 歌 真 好听 ！','I think you sing beautifully!',0],['真 的 吗 ？ 好 吧 ！','Really? OK then!',1],['唱 歌 很 好玩儿 ！ 我 给 天明 打电话 ， 请 他 也 来 。','Singing is fun! I’ll call Tian Ming and ask him to come too.',0],['不 好 ！ 我 的 手机 还 在 书店 里 ！','Oh no! My phone is still in the bookshop!',1],['我们 去 找 吧 ！','Let’s go and look for it!',0]],
+ q:[['星期六 他们 想 做 什么 ？','What do they want to do on Saturday?',['看 电影','唱 歌','买 书'],1],['手机 在 哪儿 ？','Where is the phone?',['电影院','学校','书店'],2]]},
+{id:'snowman',lv:32,zh:'下雪 了',en:'It’s snowing',p:['雪','穿','衣服'],s:[
+ ['今天 早上 ， 我 听见 妹妹 说 ： “ 哥哥 ， 起床 ！ 下雪 了 ！ ”','This morning I heard my little sister say, “Get up! It’s snowing!”'],['外边 都 是 雪 ， 非常 漂亮 。','There was snow everywhere outside. It was beautiful.'],['我们 穿 了 很 多 衣服 ， 去 外边 玩 。','We put on lots of clothes and went out to play.'],['我们 做 了 一 个 大 雪人 ， 给 它 穿 了 爸爸 的 衣服 。','We made a big snowman and dressed it in Dad’s clothes.'],
+ ['一 个 小时 后 ， 爸爸 要 去 上班 。 他 问 ： “ 你们 看见 我 的 衣服 了 吗 ？ ”','An hour later, Dad had to go to work. He asked, “Have you two seen my clothes?”'],['妹妹 说 ： “ 没有 看见 ！ ”','My sister said, “No!”'],['雪人 没有 说话 。','The snowman said nothing.']],
+ q:[['爸爸 的 衣服 在 哪儿 ？','Where are Dad’s clothes?',['房间 里','雪人 那儿','公司 里'],1],['爸爸 要 去 做 什么 ？','What does Dad have to do?',['上班','休息','买 衣服'],0]]},
+{id:'clinic',lv:32,zh:'你 怎么 了 ？',en:'What’s wrong?',p:['看病','雪','穿'],w:['man','woman'],s:[
+ ['请问 ， 这里 可以 看病 吗 ？','Excuse me, can I see a doctor here?',0],['可以 ， 请 坐 。 你 怎么 了 ？','Yes, have a seat. What’s wrong?',1],['我 有点儿 冷 ， 也 不 想 吃饭 。','I feel a bit cold, and I don’t want to eat.',0],['我 看 一下 。 昨天 你 去 哪儿 了 ？','Let me have a look. Where were you yesterday?',1],
+ ['昨天 下雪 了 ， 我 和 弟弟 在 外边 玩 了 三 个 小时 。','It snowed yesterday, and I was outside playing with my brother for three hours.',0],['你 穿 了 几 件 衣服 ？','How many layers were you wearing?',1],['一 件 。','One.',0],['你 生病 了 。 天气 冷 的 时候 ， 要 多 穿 衣服 ！','You’re ill. When it’s cold, you need to wrap up!',1],['好 。 谢谢 医生 ！','OK. Thank you, doctor!',0],['回 家 休息 吧 ， 多 喝 热 水 ！','Go home and rest, and drink plenty of hot water!',1]],
+ q:[['昨天 天气 怎么样 ？','What was the weather like yesterday?',['很 热','下雨 了','下雪 了'],2],['他 穿 了 几 件 衣服 ？','How many layers was he wearing?',['一 件','两 件','三 件'],0]]},
+{id:'oneyear',lv:32,zh:'学 中文 一 年 了',en:'A year of Chinese',p:['中文','汉字','中国'],s:[
+ ['我 学 中文 一 年 了 。','I’ve been learning Chinese for a year.'],['去年 ， 我 一 个 汉字 都 不 认识 。','Last year I didn’t know a single character.'],['今年 ， 我 认识 三 百 个 汉字 ， 也 可以 看 一些 中文 书 。','This year I know three hundred characters, and I can read some books in Chinese too.'],['我 早上 学 十 分钟 ， 晚上 再 学 十 分钟 。','I study for ten minutes in the morning, and ten more in the evening.'],
+ ['有些 字 ， 我 今天 认识 ， 明天 不 认识 。 没事 ， 再 看 一下 ！','Some characters I know today and forget tomorrow. It doesn’t matter, I just look again!'],['我 觉得 汉字 非常 好看 ， 学 汉字 真 好玩儿 。','I think characters look wonderful, and learning them is great fun.'],['明年 我 想 去 中国 见 朋友 。 你 也 来 吧 ！','Next year I’d like to go to China to see friends. Come along too!']],
+ q:[['今年 我 认识 多少 个 汉字 ？','How many characters do I know this year?',['三十 个','三 百 个','三 千 个'],1],['明年 我 想 去 哪儿 ？','Where do I want to go next year?',['中国','医院','电影院'],0]]}];
 /* names, and everyday pairings of characters the course has already taught */
-const XT={'你好':['nǐ hǎo','hello'],'他们':['tā men','they; them'],'你们':['nǐ men','you (more than one)'],'朋友们':['péng you men','friends'],'同学们':['tóng xué men','classmates'],'好吃':['hǎo chī','tasty (“good to eat”)'],'好听':['hǎo tīng','nice to hear'],'吃饭':['chī fàn','eat a meal'],'生日':['shēng rì','birthday'],'那儿':['nà r','there'],'回去':['huí qù','go back'],'回来':['huí lái','come back'],'中国人':['Zhōng guó rén','Chinese person'],
+const XT={'第一':['dì yī','first'],'第二':['dì èr','second'],'看看':['kàn kan','have a look'],'下雪':['xià xuě','snow (falling)'],'雪人':['xuě rén','snowman'],'你好':['nǐ hǎo','hello'],'他们':['tā men','they; them'],'你们':['nǐ men','you (more than one)'],'朋友们':['péng you men','friends'],'同学们':['tóng xué men','classmates'],'好吃':['hǎo chī','tasty (“good to eat”)'],'好听':['hǎo tīng','nice to hear'],'吃饭':['chī fàn','eat a meal'],'生日':['shēng rì','birthday'],'那儿':['nà r','there'],'回去':['huí qù','go back'],'回来':['huí lái','come back'],'中国人':['Zhōng guó rén','Chinese person'],
 '小山':['Xiǎo shān','a boy’s name (“little mountain”)'],'小夕':['Xiǎo xī','a girl’s name (“little sunset”)'],'大明':['Dà míng','a boy’s name (“big and bright”)'],'天明':['Tiān míng','a man’s name (“daybreak”)'],'小雨':['Xiǎo yǔ','a woman’s name (“light rain”)'],'小小':['Xiǎo xiǎo','the dog’s name (“tiny”)'],'小马':['Xiǎo mǎ','“young Ma”, a friendly way to call someone whose surname is 马']};
 /* a pairing borrows the picture of the word inside it */
-const PF={'朋友们':'朋友','同学们':'同学','你们':'你','他们':'他','好吃':'吃','好听':'听','吃饭':'吃','生日':'岁','那儿':'那','回去':'回','回来':'回','中国人':'中国'};
+const PF={'第一':'第','第二':'第','看看':'看','下雪':'雪','雪人':'雪','朋友们':'朋友','同学们':'同学','你们':'你','他们':'他','好吃':'吃','好听':'听','吃饭':'吃','生日':'岁','那儿':'那','回去':'回','回来':'回','中国人':'中国'};
 const picOf=t=>scn(t)||scn(PF[t]||(/^星期.$/.test(t)?'星期':/^.月$/.test(t)?'月':''));
 const DG='一二三四五六七八九十',WD=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MO=['January','February','March','April','May','June','July','August','September','October'];
 const numOf=t=>{if(![...t].every(c=>DG.includes(c)))return 0;const [a,b]=t.includes('十')?t.split('十'):[null,t];return a==null?DG.indexOf(b)+1:(a?DG.indexOf(a)+1:1)*10+(b?DG.indexOf(b)+1:0)};
@@ -1770,7 +2135,7 @@ const PCT=/^[，。？！：、“”]+$/;
 function tok(t,next){let e=XT[t]||(t in WI?[wrd(t)[1],wrd(t)[2]]:t in BI?[blk(t).py,blk(t).en]:G[t]);
  if(!e){const n=numOf(t);if(n)e=[[...t].map(c=>G[c][0]).join(' '),String(n)];
   else if(/^星期.$/.test(t))e=['xīng qī '+G[t[2]][0],WD[DG.indexOf(t[2])]];else if(/^.月$/.test(t))e=[G[t[0]][0]+' yuè',MO[DG.indexOf(t[0])]]}
- let py=e?e[0]:'';if(next){const nt=tone(tok(next)[0].split(' ')[0]);if(t==='不'&&nt===4)py='bú';if(t==='一'&&'个些本年块'.includes(next))py=nt===4?'yí':'yì'}
+ let py=e?e[0]:'';if(next){const nt=tone(tok(next)[0].split(' ')[0]);if(t==='不'&&nt===4)py='bú';if(t==='一'&&'个些本年块件只百千'.includes(next))py=nt===4?'yí':'yì'}
  return [py,e?e[1]:'']}
 const zhOf=x=>x.replace(/ /g,'');
 /* words as tappable buttons (or plain, inside an answer), with punctuation kept on the same line as its word */
