@@ -29,6 +29,7 @@
 @font-face{font-family:'Nunito Sans';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/nunito-sans-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Nunito Sans';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/nunito-sans-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:500;font-display:block;src:url(fonts/noto-sans-sc-500-subset.woff2) format('woff2');unicode-range:U+2E80-9FFF}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/noto-sans-sc-500-punct.woff2) format('woff2');unicode-range:U+3001-3002,U+FF01-FF1F}
 @property --t{syntax:'<number>';inherits:true;initial-value:0}
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#15110e);--ink:light-dark(#1d1a17,#f5efe8);--mut:light-dark(#6b625b,#b3a89e);
@@ -424,7 +425,62 @@ body.focus>header,body.focus>footer{display:none}
 .fca .one{grid-column:1/-1}
 .fca .yes{background:#1f7a43;border-color:#1f7a43;color:#fff}
 
+/* reading */
+.rd-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:24px}
+.rd-c{position:relative;display:flex;flex-direction:column;padding:0 0 14px;overflow:hidden;border-radius:20px;border:1.5px solid var(--line);background:var(--card);text-align:left;cursor:pointer}
+.rd-c:hover{border-color:var(--mut)}
+.rd-c>.scn{border-radius:0;margin-bottom:10px}
+.rd-c>span:not(.scn),.rd-c>b{margin-inline:16px}
+.rd-c .zh{font-size:24px;line-height:1.3}
+.rd-c b{font-size:16px;line-height:1.3}
+.rd-c .st{margin-top:6px;font-size:14px;color:var(--mut)}
+.rd-c .st.go{color:var(--t3);font-weight:800}
+.rd{max-width:760px;margin-inline:auto;padding-bottom:110px}
+.rd-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,1.5vw,12px);margin:18px 0}
+.rd-pics .scn{border-radius:clamp(10px,2vw,18px)}
+.rd .acts{margin:0 0 18px}
+.rd-t{font-size:clamp(25px,3.4vw,31px);margin:0;line-height:1.2}
+.rd-s{border-radius:8px;transition:background .2s}
+.rd-s.on{background:color-mix(in srgb,var(--yel) 34%,transparent)}
+.rd-u{display:inline-flex;vertical-align:bottom;align-items:flex-end;line-height:1.25;white-space:nowrap;margin:0 3px 10px 0;font-family:var(--zh);font-weight:500}
+.rd-u i{font:inherit;font-family:'Nunito Sans',var(--zh);padding-bottom:2.5px}
+.rd-w{display:inline-flex;flex-direction:column;align-items:center;padding:2px 2px 0;border:0;border-bottom:2.5px solid transparent;border-radius:6px 6px 0 0;background:none;font:inherit;color:inherit;cursor:pointer;line-height:1.25}
+.rd-w:hover{background:var(--paper)}
+.rd-w[aria-pressed=true]{background:var(--paper);border-bottom-color:var(--red)}
+.rd-p{font:700 clamp(12.5px,1.5vw,14.5px)/1.3 'Nunito Sans',system-ui,sans-serif}
+.nopy .rd-p{display:none}
+.nopy .rd-u{margin-right:0}
+.rd-e{margin:6px 0 0;font-size:17px;color:var(--mut);max-width:62ch}
+.rd:not(.eng) .rd-e{display:none}
+.rd-l{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;margin:0 0 10px}
+.rd-l>svg{width:44px;height:44px;margin-top:8px}
+.rd-b{justify-self:start;padding:8px 14px 0;border-radius:6px 20px 20px 20px;background:var(--paper)}
+.rd-b .rd-e{padding-bottom:10px;margin-top:0;font-size:16px}
+.rd-l.b{grid-template-columns:minmax(0,1fr) 44px}
+.rd-l.b>svg{order:2}
+.rd-l.b .rd-b{justify-self:end;border-radius:20px 6px 20px 20px;background:color-mix(in srgb,var(--yel) 20%,var(--card))}
+.rd-b .rd-w:hover,.rd-b .rd-w[aria-pressed=true]{background:var(--card)}
+.rd-q{margin-top:26px;padding-top:20px;border-top:1.5px solid var(--line)}
+.rd-q h3{font-size:22px;margin:0 0 4px}
+.rd-q .ask{font:500 24px/1.3 var(--zh);margin:18px 0 8px}
+.rd-q .ask .rd-u,.rd-q .opt .rd-u{margin-bottom:0}
+.rd-o{display:flex;flex-wrap:wrap;gap:10px}
+.rd-o .opt{flex:1 1 26%;min-width:max-content;padding:8px 10px;min-height:60px;font-size:22px;text-align:center}
+.rd-x{padding-bottom:2.5px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.25}
+.rd-q .fb{margin-top:10px;min-height:0}
+.rd-wb{position:fixed;z-index:6;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(560px,calc(100vw - 24px));display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);box-shadow:0 16px 44px -12px rgba(40,20,0,.45)}
+.rd-wb>.scn{width:88px;border-radius:12px}
+.rd-wb:not(:has(>.scn)){grid-template-columns:minmax(0,1fr) auto auto;padding-left:20px}
+.rd-wb .zh{font-size:26px;line-height:1.2}
+.rd-wb .py{font-weight:800;margin-left:6px}
+.rd-wb p{margin:0;font-size:15px;line-height:1.3}
+
 @media (max-width:760px){
+.rd-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rd-c>span:not(.scn),.rd-c>b{margin-inline:12px}
+.rd-c .zh{font-size:20px}
+.rd-c b{font-size:14.5px}
+.pmode a{padding:0 16px}
 .spot,.wspot,.qcard{grid-template-columns:minmax(0,1fr)}
 .stagecol,.qp{max-width:440px;width:100%;margin-inline:auto}
 .prog{width:100%}
@@ -547,9 +603,13 @@ body.focus>header,body.focus>footer{display:none}
     <div class="wrap" id="fcw"></div>
   </section>
 
+  <section class="view" id="v-read" hidden>
+    <div class="wrap" id="rdw"></div>
+  </section>
+
   <section class="view" id="v-practise" hidden>
     <div class="wrap">
-      <nav class="seg pmode" aria-label="Ways to practise"><a href="#cards">Flash cards</a><a href="#practise" aria-current="page">Quiz</a></nav>
+      <nav class="seg pmode" aria-label="Ways to practise"><a href="#cards">Flash cards</a><a href="#practise" aria-current="page">Quiz</a><a href="#read">Read</a></nav>
       <div class="phead">
         <div class="chips" id="modes" role="group" aria-label="Quiz type"></div>
         <div class="seg" id="pool" role="group" aria-label="What to practise">
@@ -1197,9 +1257,9 @@ function say(t,auto){if(auto&&!sndOn())return;try{const v=voices.find(v=>/^zh[-_
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 
 /* ---------- progress, kept in this browser ---------- */
-/* k known, s right/wrong tallies, lv levels, d answers per day, c flash cards as [pile, day due], fd which side comes first */
-const KEY='hsk1-pictures-v1';const PR0=()=>({k:{},s:{},lv:{},d:{},c:{}});let PR=PR0();
-try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.k)PR={k:j.k,s:j.s||{},lv:j.lv||{},d:j.d||{},c:j.c||{},fd:j.fd,snd:j.snd}}catch(e){}
+/* k known, s right/wrong tallies, lv levels, d answers per day, c flash cards as [pile, day due], fd which side comes first, r stories read, py 0 hides pinyin */
+const KEY='hsk1-pictures-v1';const PR0=()=>({k:{},s:{},lv:{},d:{},c:{},r:{}});let PR=PR0();
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.k)PR={k:j.k,s:j.s||{},lv:j.lv||{},d:j.d||{},c:j.c||{},r:j.r||{},py:j.py,fd:j.fd,snd:j.snd}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(PR))}catch(e){}};
 const known=k=>!!PR.k[k];
 function setKnown(k,v){if(v)PR.k[k]=1;else delete PR.k[k];save();refresh()}
@@ -1233,13 +1293,14 @@ let dayNow=today();document.addEventListener('visibilitychange',()=>{if(!documen
 
 /* ---------- state and views ---------- */
 const S={p:0,w:0,gm:'pic',topic:'all',qs:'',mode:'mix',pool:'all',lv:-1,ph:'',st:0};
-const VIEWS=['path','pictures','combine','words','practise','cards','lesson'];
+const VIEWS=['path','pictures','combine','words','practise','cards','read','lesson'];
 let view='path';
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'path';if(view==='lesson'&&!LS)view='path';
  $$('.view').forEach(s=>s.hidden=s.id!=='v-'+view);
- $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===(view==='cards'?'practise':view)?'page':'false'));
+ $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===(view==='cards'||view==='read'?'practise':view)?'page':'false'));
  if(view!=='cards')FC=null;else renderCards();
- document.body.classList.toggle('focus',view==='lesson'||!!FC);
+ hush();if(view!=='read')RD=null;else renderRead();
+ document.body.classList.toggle('focus',view==='lesson'||!!FC||!!RD);
  closeW();if(view==='practise'&&!Q)newQ();
  if(view==='path'){if(pathDirty)renderPath();else requestAnimationFrame(drawPaths)}}
 function show(v){if(location.hash.slice(1)!==v)location.hash=v;route()}
@@ -1529,14 +1590,16 @@ function resH(){const r=LS.res,i=LS.i,L=LEVELS[i],nx=LEVELS[i+1],pct=Math.round(
  if(r.all)extra+=`<p class="note">That’s every HSK 1 word: all 32 pictures, 33 picture sums and 149 words. Keep them fresh in Practise.</p>`;else if(r.unit)extra+=`<p class="note">Unit ${L.u+1} is done: ${esc(UNITS[L.u][0])}.</p>`;
  if(r.first)extra+=`<p class="mut">These ${L.items.length} cards are now in your <a href="#cards" style="color:inherit">flash card piles</a>.</p>`;
  const miss=r.missed.length?`<h3 class="sm">${r.pass?'Worth another look':'Look at these again'}</h3><div class="mchips">${r.missed.map(k=>`<button class="mchip" data-l="say" data-t="${sayOf(k)}"><span class="zh">${k}</span>${esc(meanOf(k))}</button>`).join('')}</div>`:'';
- const btn=r.pass?(nx&&!r.all?`<button class="btn pri" data-ls="${curLevel()<LEVELS.length?curLevel():i+1}">Next: ${esc(LEVELS[curLevel()]?.t||nx.t)} ${IC.next}</button>`:`<button class="btn pri" data-l="leave">See the whole path</button>`)+(r.stars<3?`<button class="btn" data-lc="${i}">Go for three stars</button>`:'')+(nx&&!r.all?`<button class="btn" data-l="leave">Back to the path</button>`:'')
-  :`<button class="btn pri" data-ls="${i}">Look over the cards</button><button class="btn" data-lc="${i}">Try the check again</button><button class="btn" data-l="leave">Back to the path</button>`;
+ const sy=r.first?STORIES.findIndex(x=>x.lv===i+1):-1;
+ const btn=(r.pass?(nx&&!r.all?`<button class="btn pri" data-ls="${curLevel()<LEVELS.length?curLevel():i+1}">Next: ${esc(LEVELS[curLevel()]?.t||nx.t)} ${IC.next}</button>`:`<button class="btn pri" data-l="leave">See the whole path</button>`)+(r.stars<3?`<button class="btn" data-lc="${i}">Go for three stars</button>`:'')+(nx&&!r.all?`<button class="btn" data-l="leave">Back to the path</button>`:'')
+  :`<button class="btn pri" data-ls="${i}">Look over the cards</button><button class="btn" data-lc="${i}">Try the check again</button><button class="btn" data-l="leave">Back to the path</button>`)+(sy<0?'':`<button class="btn" data-rd="${sy}">Read a story with these words</button>`);
  return `${conf}<div class="res"><div class="bigstars">${[1,2,3].map(k=>starSV(k<=r.stars,k<=r.stars?'on':'')).join('')}</div><h2>${head}</h2><p>${r.right} of ${r.n} right first time (${pct}%).${r.pass?'':' You need 80% to pass.'}</p>${streakL()}${extra}${miss}<div class="acts">${btn}</div></div>`}
 function lAnim(c){const st=$('#lbody .lst'),box=st&&$('.wbox',st);if(!box)return;st.classList.add('w');const wr=mkW(box,c,box.clientWidth);
  if(!wr){st.classList.remove('w');toast('Stroke order needs the Hanzi Writer script, which didn’t load');return}
  wr.animateCharacter({onComplete:()=>setTimeout(()=>{st.classList.remove('w');box.innerHTML=''},900)})}
 $('#lsn').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!LS)return;
  if(t.dataset.o!=null)return answerL(+t.dataset.o);
+ if(t.dataset.rd!=null)return openStory(+t.dataset.rd);
  if(t.dataset.ls!=null)return startLesson(+t.dataset.ls);if(t.dataset.lc!=null)return startLesson(+t.dataset.lc,'quiz');
  const a=t.dataset.l;if(a==='leave')leaveLesson();else if(a==='go'||a==='next')go();else if(a==='back')back();
  else if(a==='say')say(t.dataset.t);else if(a==='anim')lAnim(t.dataset.c);
@@ -1555,7 +1618,7 @@ const cards=n=>`${n} card${n===1?'':'s'}`;
 function renderCards(){if(FC)return FC.over?renderFcEnd():renderFc();
  const t=today(),due=fcDue(),all=Object.keys(PR.c).filter(k=>ITEM[k]),nx=LEVELS.findIndex(L=>L.items.some(it=>!PR.c[it.k])),soon=all.filter(k=>PR.c[k][0]<LRN).map(k=>PR.c[k][1]).sort((a,b)=>a-b)[0],n=Math.min(ROUND,due.length);
  const add=(pri)=>nx<0?'':`<button class="btn${pri?' pri':''}" data-f="add" data-i="${nx}">Add level ${nx+1}: ${esc(LEVELS[nx].t)}</button>`;
- $('#fcw').innerHTML=`<nav class="seg pmode" aria-label="Ways to practise"><a href="#cards" aria-current="page">Flash cards</a><a href="#practise">Quiz</a></nav>
+ $('#fcw').innerHTML=`<nav class="seg pmode" aria-label="Ways to practise"><a href="#cards" aria-current="page">Flash cards</a><a href="#practise">Quiz</a><a href="#read">Read</a></nav>
  <div class="fch"><h2>Flash cards</h2><p>Get a card right and it moves up a pile. Get it wrong and it stays where it is.</p>
  <div class="piles">${[1,2,3,4,5].map(b=>{const ks=inPile(b),c=ks.length,d=b<LRN?ks.filter(k=>PR.c[k][1]<=t).length:0;return `<button class="pile" style="--pc:${PCL[b]}" data-f="pile" data-b="${b}"${c?'':' disabled'} aria-label="${PN[b]}, ${cards(c)}${d?`, ${d} due today`:''}"><span class="pk s${Math.min(c,3)}">${b===LRN&&!c?IC.ok.replace('<svg','<svg style="width:40%"'):c}${d?`<span class="due">${d}</span>`:''}</span><b>${PN[b]}</b><span>${PT[b]}</span></button>`}).join('')}</div>
  ${!all.length?`<p>Your piles are empty. Cards join pile 1 when you finish a level, or you can add a level’s cards now.</p><div class="acts">${add(1)}</div>`
@@ -1609,10 +1672,135 @@ function drag(){const c=$('#fcard');let x0=null,y0=0,dx=0,on=0;const lim=()=>Mat
  c.addEventListener('pointerup',()=>end(1));c.addEventListener('pointercancel',()=>end(0));
  c.addEventListener('click',e=>{if(on){e.stopPropagation();e.preventDefault();on=0}},true)}
 
+/* ---------- reading: short texts that use only the words met up to level lv ---------- */
+/* s: [words split by spaces, English, speaker for a conversation]; q: [question, English, options, index of the right one] */
+const STORIES=[
+{id:'age',lv:6,zh:'你 几 岁 ？',en:'How old are you?',p:['名字','岁','再见'],w:['woman','boy'],s:[
+ ['你好 ！ 你 叫 什么 ？','Hello! What’s your name?',0],['你好 ！ 我 叫 小山 。','Hello! I’m Xiao Shan.',1],['小山 ， 你 几 岁 ？','Xiao Shan, how old are you?',0],['我 八 岁 。','I’m eight.',1],
+ ['她 呢 ？ 她 叫 什么 ？','And her? What’s her name?',0],['她 叫 小夕 ， 她 五 岁 。','Her name is Xiao Xi. She’s five.',1],['谢谢 你们 ！ 再见 ！','Thank you both! Goodbye!',0],['再见 ！','Goodbye!',1]],
+ q:[['小山 几 岁 ？','How old is Xiao Shan?',['五 岁','八 岁','九 岁'],1],['谁 五 岁 ？','Who is five?',['小山','小夕','妈妈'],1]]},
+{id:'friend',lv:7,zh:'我 的 朋友',en:'My friend',p:['朋友','儿子','有'],s:[
+ ['我 叫 小山 ， 我 八 岁 。','My name is Xiao Shan and I’m eight.'],['我 有 一 个 好 朋友 ， 他 叫 大明 。','I have a good friend. His name is Da Ming.'],['大明 九 岁 。','Da Ming is nine.'],
+ ['他 妈妈 有 三 个 儿子 ， 大明 是 大 儿子 。','His mum has three sons, and Da Ming is the eldest.'],['你 有 好 朋友 吗 ？','Do you have a good friend?'],['你 的 朋友 叫 什么 ？','What’s your friend’s name?']],
+ q:[['大明 几 岁 ？','How old is Da Ming?',['八 岁','九 岁','十 岁'],1],['大明 的 妈妈 有 几 个 儿子 ？','How many sons does Da Ming’s mum have?',['一 个','三 个','五 个'],1]]},
+{id:'birthday',lv:9,zh:'小雨 的 生日',en:'Xiao Yu’s birthday',p:['岁','学生','天气'],s:[
+ ['我 有 一 个 好 朋友 ， 她 叫 小雨 。','I have a good friend called Xiao Yu.'],['小雨 是 学生 ， 她 爸爸 是 医生 。','Xiao Yu is a student, and her dad is a doctor.'],['今天 是 九月 三 号 ， 星期五 ， 是 小雨 的 生日 。','Today is Friday the 3rd of September. It’s Xiao Yu’s birthday.'],
+ ['今天 她 二十 岁 。','Today she is twenty.'],['昨天 下雨 ， 今天 不 下雨 ， 天气 很 好 ！','It rained yesterday. Today it isn’t raining, and the weather is lovely!']],
+ q:[['今天 星期 几 ？','What day is it today?',['星期四','星期五','星期六'],1],['谁 是 医生 ？','Who is a doctor?',['小雨','小雨 的 爸爸','小雨 的 妈妈'],1]]},
+{id:'lunch',lv:10,zh:'朋友们 来',en:'Friends for lunch',p:['菜','杯子','椅子'],s:[
+ ['今天 中午 有 三 个 朋友 来 。','Three friends are coming at noon today.'],['桌子 上 有 很 多 菜 ， 有 茶 ， 有 四 个 杯子 。','On the table there are lots of dishes, there’s tea, and there are four cups.'],['椅子 呢 ？ 椅子 太 少 ！','And the chairs? There are too few chairs!'],
+ ['朋友们 来 ， 我们 吃 菜 ， 喝 茶 。','My friends come, and we eat and drink tea.'],['妈妈 的 菜 很 好吃 ， 我们 吃 很 多 。','Mum’s cooking is delicious, and we eat a lot.']],
+ q:[['今天 中午 谁 来 ？','Who is coming at noon today?',['医生','朋友们','爸爸'],1],['桌子 上 有 几 个 杯子 ？','How many cups are on the table?',['三 个','四 个','五 个'],1]]},
+{id:'rest',lv:11,zh:'你 吃 什么 ？',en:'What will you have?',p:['饭店','米饭','苹果'],w:['woman','man'],s:[
+ ['先生 ， 你好 ！ 你 吃 什么 ？','Hello, sir! What will you have?',0],['你好 ！ 你们 有 什么 菜 ？','Hello! What dishes do you have?',1],['我们 有 很 多 菜 ， 你 看 。','We have lots of dishes. Have a look.',0],['好 ， 我 吃 一 个 菜 和 米饭 。','OK, I’ll have one dish and some rice.',1],
+ ['你 喝 茶 吗 ？','Will you have tea?',0],['我 不 喝 茶 ， 我 喝 水 。 你们 有 水果 吗 ？','No tea for me, I’ll have water. Do you have any fruit?',1],['有 ， 今天 有 苹果 。','Yes, we have apples today.',0],['多少 钱 ？','How much is it?',1],['三十 块 。','Thirty yuan.',0],['谢谢 ！ 再见 ！','Thank you! Goodbye!',1]],
+ q:[['先生 喝 什么 ？','What does the man drink?',['茶','水','他 不 喝'],1],['多少 钱 ？','How much is it?',['三 块','十三 块','三十 块'],2]]},
+{id:'cold',lv:12,zh:'今天 很 冷',en:'It’s cold today',p:['冷','茶','坐'],s:[
+ ['现在 是 上午 九 点 ， 天气 很 冷 。','It’s nine in the morning, and the weather is cold.'],['我 在 饭店 里 喝 热 茶 。','I’m in a restaurant, drinking hot tea.'],['饭店 里 很 热 ， 人 很 多 。','It’s hot in the restaurant, and there are lots of people.'],['我 的 朋友 天明 呢 ？ 他 没有 来 。','Where’s my friend Tian Ming? He hasn’t come.'],
+ ['九 点 二十 分 ， 我 看见 天明 ！','At twenty past nine, I see Tian Ming!'],['我们 坐 在 椅子 上 ， 喝 茶 ， 吃 水果 。','We sit on our chairs, drink tea and eat fruit.'],['十一 点 ， 我们 回去 。','At eleven, we go back.']],
+ q:[['饭店 里 冷 吗 ？','Is it cold in the restaurant?',['很 冷','很 热','不 热'],1],['他们 几 点 回去 ？','What time do they go back?',['九 点','十 点','十一 点'],2]]},
+{id:'home',lv:13,zh:'我 的 家',en:'My family',p:['家','学校','衣服'],s:[
+ ['我 叫 小山 ， 我 家 有 四 个 人 ： 爸爸 、 妈妈 、 小夕 和 我 。','My name is Xiao Shan. There are four people in my family: Dad, Mum, Xiao Xi and me.'],['我们 的 家 不 大 ， 很 漂亮 。','Our home isn’t big. It’s very pretty.'],['妈妈 是 医生 ， 今天 她 不 在 家 。','Mum is a doctor, and she isn’t at home today.'],
+ ['上午 八 点 我 去 学校 ， 下午 四 点 我 回 家 。','I go to school at eight in the morning and come home at four in the afternoon.'],['小夕 五 岁 ， 她 不 去 学校 。','Xiao Xi is five, so she doesn’t go to school.'],['她 有 很 多 漂亮 的 衣服 。','She has lots of pretty clothes.'],['你 家 有 几 个 人 ？','How many people are there in your family?']],
+ q:[['小山 家 有 几 个 人 ？','How many people are in Xiao Shan’s family?',['三 个','四 个','五 个'],1],['谁 是 医生 ？','Who is a doctor?',['爸爸','妈妈','小山'],1]]},
+{id:'beijing',lv:14,zh:'去 北京',en:'Going to Beijing',p:['北京','飞机','出租车'],s:[
+ ['明天 我 和 妈妈 去 中国 。','Tomorrow Mum and I are going to China.'],['上午 六 点 ， 我们 坐 出租车 。 九 点 ， 我们 坐 飞机 去 北京 。','At six in the morning we take a taxi. At nine we take a plane to Beijing.'],['妈妈 的 朋友 住 在 北京 ， 他 开 出租车 。','Mum’s friend lives in Beijing. He drives a taxi.'],
+ ['北京 很 大 ， 有 很 多 商店 和 饭店 。','Beijing is big, with lots of shops and restaurants.'],['我 去 商店 买 衣服 ， 妈妈 去 买 茶 。','I’m going to the shops to buy clothes, and Mum is going to buy tea.'],['十月 的 北京 天气 很 好 ， 不 冷 ， 不 热 。','Beijing in October has lovely weather, not cold and not hot.']],
+ q:[['他们 坐 什么 去 北京 ？','How do they get to Beijing?',['出租车','飞机','马'],1],['妈妈 去 买 什么 ？','What is Mum going to buy?',['衣服','茶','水果'],1]]},
+{id:'meet',lv:15,zh:'很 高兴 认识 你',en:'Nice to meet you',p:['认识','喜欢','茶'],w:['boy','girl'],s:[
+ ['你好 ！ 我 叫 天明 。 很 高兴 认识 你 ！','Hello! I’m Tian Ming. Nice to meet you!',0],['你好 ！ 我 叫 小雨 。 你 的 名字 很 好听 ！','Hello! I’m Xiao Yu. Your name sounds lovely!',1],['谢谢 ！ 小雨 ， 你 喜欢 吃 什么 ？','Thank you! Xiao Yu, what do you like to eat?',0],['我 喜欢 吃 苹果 ， 不 喜欢 吃 米饭 。','I like apples. I don’t like rice.',1],
+ ['今天 天气 很 好 ， 我们 去 喝 茶 ， 怎么样 ？','The weather’s lovely today. How about we go for tea?',0],['好 ！ 我们 怎么 去 ？','OK! How shall we get there?',1],['坐 出租车 去 。','By taxi.',0]],
+ q:[['小雨 喜欢 吃 什么 ？','What does Xiao Yu like to eat?',['米饭','苹果','菜'],1],['他们 怎么 去 ？','How do they get there?',['坐 飞机','坐 出租车','开 车'],1]]},
+{id:'dog',lv:16,zh:'狗 在 哪儿 ？',en:'Where is the dog?',p:['狗','猫','书'],s:[
+ ['我 家 有 猫 和 狗 。','We have a cat and a dog at home.'],['狗 很 大 ， 名字 叫 小小 。','The dog is very big, and its name is Xiaoxiao (“Tiny”).'],['今天 下午 ， 小小 在 哪儿 ？','This afternoon, where is Xiaoxiao?'],['椅子 后面 没有 ， 桌子 前面 没有 。','Not behind the chair. Not in front of the table.'],
+ ['我 的 书 呢 ？ 书 都 不 在 桌子 上 ！','And my books? None of them are on the table!'],['我 去 看 猫 。 猫 在 睡觉 。','I go to look at the cat. The cat is sleeping.'],['狗 在 猫 后面 ， 我 的 书 都 在 那儿 ！','The dog is behind the cat, and all my books are there!']],
+ q:[['小小 是 什么 ？','What is Xiaoxiao?',['猫','狗','书'],1],['书 在 哪儿 ？','Where are the books?',['桌子 上','椅子 后面','猫 后面'],2]]},
+{id:'teacher',lv:17,zh:'我 的 老师',en:'My teacher',p:['老师','写','说'],s:[
+ ['我 是 学生 ， 在 北京 学习 汉语 。','I’m a student, studying Chinese in Beijing.'],['我 的 老师 是 中国人 ， 同学们 都 很 喜欢 她 。','My teacher is Chinese, and my classmates all like her a lot.'],['上午 我们 读 书 、 写 字 ， 下午 我们 说 汉语 。','In the morning we read and write characters, and in the afternoon we speak Chinese.'],
+ ['现在 我 会 说 一 些 汉语 ， 会 写 八十 个 字 。','Now I can speak some Chinese and write eighty characters.'],['今天 老师 看 我 写 的 字 ， 说 ： “ 你 的 字 很 漂亮 ！ ”','Today my teacher looked at the characters I wrote and said, “Your writing is beautiful!”'],['我 很 高兴 ！','I’m so happy!']],
+ q:[['学生 在 哪儿 学习 ？','Where is the student studying?',['北京','家 里','医院'],0],['学生 会 写 多少 个 字 ？','How many characters can the student write?',['八 个','十八 个','八十 个'],2]]},
+{id:'phone',lv:18,zh:'喂 ？',en:'On the phone',p:['打电话','电视','电影'],w:['boy','girl'],s:[
+ ['喂 ， 你好 ！ 是 小雨 吗 ？','Hello! Is that Xiao Yu?',0],['是 。 你 是 谁 ？','Yes. Who’s this?',1],['我 是 天明 。 你 在 做 什么 ？','It’s Tian Ming. What are you doing?',0],['我 在 家 看 电视 。','I’m at home watching TV.',1],['今天 下午 我们 去 看 电影 ， 好 吗 ？','Shall we go and see a film this afternoon?',0],
+ ['对不起 ， 今天 下午 我 不 能 去 ， 我 的 同学 来 我 家 学习 。','Sorry, I can’t go this afternoon. My classmate is coming over to study.',1],['没关系 ！ 明天 上午 怎么样 ？','No problem! How about tomorrow morning?',0],['明天 我 能 去 。 几 点 ？','I can go tomorrow. What time?',1],['上午 十 点 ， 我 坐 出租车 去 你 家 。','Ten in the morning. I’ll take a taxi to your place.',0],['太 好 了 ！ 再见 ！','Great! Bye!',1]],
+ q:[['小雨 在 做 什么 ？','What is Xiao Yu doing?',['看 电视','看 电影','睡觉'],0],['明天 天明 几 点 去 小雨 家 ？','What time is Tian Ming going to Xiao Yu’s tomorrow?',['九 点','十 点','十一 点'],1]]},
+{id:'saturday',lv:18,zh:'星期六',en:'Saturday',p:['商店','菜','电影'],s:[
+ ['今天 是 星期六 ， 我 不 去 学校 。','Today is Saturday, so I’m not going to school.'],['上午 九 点 ， 我 和 爸爸 去 商店 买 东西 。','At nine in the morning, Dad and I went to the shop to buy some things.'],['我们 买 了 菜 、 茶 和 苹果 ， 苹果 八 块 钱 。','We bought vegetables, tea and apples. The apples were eight yuan.'],['中午 ， 爸爸 做 了 三 个 菜 ， 都 很 好吃 。','At noon Dad made three dishes, and they were all delicious.'],
+ ['下午 下雨 了 ， 我们 在 家 看 电影 。','In the afternoon it rained, so we watched a film at home.'],['小夕 和 猫 都 在 椅子 上 睡觉 。','Xiao Xi and the cat were both asleep on their chairs.'],['我 很 喜欢 星期六 ！','I really like Saturdays!']],
+ q:[['苹果 多少 钱 ？','How much were the apples?',['三 块','八 块','十 块'],1],['下午 他们 做 了 什么 ？','What did they do in the afternoon?',['去 商店','去 学校','在 家 看 电影'],2]]},
+{id:'doctor',lv:18,zh:'妈妈 的 工作',en:'Mum’s job',p:['医生','医院','打电话'],s:[
+ ['我 妈妈 是 医生 ， 在 北京 的 一 个 大 医院 工作 。','My mum is a doctor. She works in a big hospital in Beijing.'],['她 上午 七 点 去 医院 ， 下午 六 点 回 家 。','She goes to the hospital at seven in the morning and comes home at six.'],['昨天 六 点 ， 她 没有 回来 。','Yesterday at six, she hadn’t come back.'],['我 打电话 ： “ 妈妈 ， 你 怎么 没有 回来 ？ ”','I phoned: “Mum, why haven’t you come back?”'],
+ ['妈妈 说 ： “ 对不起 ， 医院 里 人 太 多 了 。 你 和 爸爸 吃饭 ， 好 吗 ？ ”','Mum said, “Sorry, there are too many people at the hospital. You and Dad go ahead and eat, OK?”'],['八 点 ， 妈妈 回来 了 。','At eight, Mum came back.'],['爸爸 说 ： “ 请 坐 ， 菜 是 热 的 ！ ”','Dad said, “Sit down, the food’s hot!”'],['我们 都 很 高兴 。','We were all happy.']],
+ q:[['昨天 妈妈 几 点 回来 的 ？','What time did Mum get back yesterday?',['六 点','七 点','八 点'],2],['妈妈 在 哪儿 工作 ？','Where does Mum work?',['学校','医院','商店'],1]]},
+{id:'letter',lv:18,zh:'小雨 ， 你好 ！',en:'A letter from Beijing',p:['写','北京','热'],s:[
+ ['小雨 ， 你好 ！ 我 现在 在 北京 学习 。','Hello, Xiao Yu! I’m studying in Beijing now.'],['我 住 在 学校 里 ， 学校 后面 有 山 ， 很 漂亮 。','I live at the school. There are mountains behind it, and it’s very pretty.'],['八月 的 北京 太 热 了 ， 我 喝 很 多 水 。','Beijing in August is too hot! I drink lots of water.'],['昨天 我 认识 了 一 个 中国 朋友 ， 他 叫 小马 。','Yesterday I made a Chinese friend. His name is Xiao Ma.'],
+ ['小马 请 我 去 他 家 吃饭 ， 他 妈妈 做 了 很 多 菜 。','Xiao Ma invited me to his home for a meal, and his mum made lots of dishes.'],['小马 说 ： “ 你 的 汉语 很 好 ！ ” 我 很 高兴 。','Xiao Ma said, “Your Chinese is very good!” I was really happy.'],['你 怎么样 ？ 你 的 猫 好 吗 ？','How are you? Is your cat well?'],['我 想 你 了 。 再见 ！','I miss you. Goodbye!'],['天明','Tian Ming']],
+ q:[['天明 住 在 哪儿 ？','Where does Tian Ming live?',['学校 里','饭店 里','朋友 家'],0],['谁 请 天明 吃饭 ？','Who invited Tian Ming for a meal?',['小雨','老师','小马'],2]]}];
+/* names, and everyday pairings of characters the course has already taught */
+const XT={'你好':['nǐ hǎo','hello'],'他们':['tā men','they; them'],'你们':['nǐ men','you (more than one)'],'朋友们':['péng you men','friends'],'同学们':['tóng xué men','classmates'],'好吃':['hǎo chī','tasty (“good to eat”)'],'好听':['hǎo tīng','nice to hear'],'吃饭':['chī fàn','eat a meal'],'生日':['shēng rì','birthday'],'那儿':['nà r','there'],'回去':['huí qù','go back'],'回来':['huí lái','come back'],'中国人':['Zhōng guó rén','Chinese person'],
+'小山':['Xiǎo shān','a boy’s name (“little mountain”)'],'小夕':['Xiǎo xī','a girl’s name (“little sunset”)'],'大明':['Dà míng','a boy’s name (“big and bright”)'],'天明':['Tiān míng','a man’s name (“daybreak”)'],'小雨':['Xiǎo yǔ','a woman’s name (“light rain”)'],'小小':['Xiǎo xiǎo','the dog’s name (“tiny”)'],'小马':['Xiǎo mǎ','“young Ma”, a friendly way to call someone whose surname is 马']};
+/* a pairing borrows the picture of the word inside it */
+const PF={'朋友们':'朋友','同学们':'同学','你们':'你','他们':'他','好吃':'吃','好听':'听','吃饭':'吃','生日':'岁','那儿':'那','回去':'回','回来':'回','中国人':'中国'};
+const picOf=t=>scn(t)||scn(PF[t]||(/^星期.$/.test(t)?'星期':/^.月$/.test(t)?'月':''));
+const DG='一二三四五六七八九十',WD=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MO=['January','February','March','April','May','June','July','August','September','October'];
+const numOf=t=>{if(![...t].every(c=>DG.includes(c)))return 0;const [a,b]=t.includes('十')?t.split('十'):[null,t];return a==null?DG.indexOf(b)+1:(a?DG.indexOf(a)+1:1)*10+(b?DG.indexOf(b)+1:0)};
+const PCT=/^[，。？！：、“”]+$/;
+/* a word's pinyin and meaning; 不 and 一 take the tone they have in front of the next word */
+function tok(t,next){let e=XT[t]||(t in WI?[wrd(t)[1],wrd(t)[2]]:t in BI?[blk(t).py,blk(t).en]:G[t]);
+ if(!e){const n=numOf(t);if(n)e=[[...t].map(c=>G[c][0]).join(' '),String(n)];
+  else if(/^星期.$/.test(t))e=['xīng qī '+G[t[2]][0],WD[DG.indexOf(t[2])]];else if(/^.月$/.test(t))e=[G[t[0]][0]+' yuè',MO[DG.indexOf(t[0])]]}
+ let py=e?e[0]:'';if(next){const nt=tone(tok(next)[0].split(' ')[0]);if(t==='不'&&nt===4)py='bú';if(t==='一'&&'个些本年块'.includes(next))py=nt===4?'yí':'yì'}
+ return [py,e?e[1]:'']}
+const zhOf=x=>x.replace(/ /g,'');
+/* words as tappable buttons (or plain, inside an answer), with punctuation kept on the same line as its word */
+function lineH(x,plain){const a=x.split(' ');let h='',pre='';a.forEach((t,i)=>{if(PCT.test(t)){if(t==='“')pre='“';return}
+ const nx=a[i+1]&&!PCT.test(a[i+1])?a[i+1]:'',py=`<span class="rd-p">${pyH(tok(t,nx)[0])}</span>${t}`;let post='';for(let j=i+1;j<a.length&&PCT.test(a[j])&&a[j]!=='“';j++)post+=a[j];
+ h+=`<span class="rd-u">${pre&&`<i>${pre}</i>`}${plain?`<span class="rd-x">${py}</span>`:`<button class="rd-w" data-t="${t}" data-n="${nx}" aria-pressed="false">${py}</button>`}${post&&`<i>${post}</i>`}</span>`;pre=''});return h}
+let RD=null;
+const ready=s=>done(s.lv-1);
+function renderRead(){if(RD)return renderStory();const nr=STORIES.filter(s=>PR.r[s.id]!=null).length;
+ $('#rdw').innerHTML=`<nav class="seg pmode" aria-label="Ways to practise"><a href="#cards">Flash cards</a><a href="#practise">Quiz</a><a href="#read" aria-current="page">Read</a></nav>
+ <div class="fch"><h2>Read</h2><p>Short paragraphs and conversations made only from words in this course. Each one uses the levels up to the number shown, so it opens up as you go along the path. You can read any of them at any time.</p><p class="mut">${nr} of ${STORIES.length} read</p></div>
+ <div class="rd-g">${STORIES.map((s,i)=>{const r=PR.r[s.id];return `<button class="rd-c${r!=null?' kn':''}" data-i="${i}">${scn(s.p[0])}<span class="zh">${zhOf(s.zh)}</span><b>${esc(s.en)}</b><span class="st${r==null&&ready(s)?' go':''}">${r!=null?`Read · ${r} of ${s.q.length} right`:ready(s)?'Ready to read':`Words up to level ${s.lv}`}</span><i class="tk">${IC.ok}</i></button>`}).join('')}</div>`}
+function openStory(i){RD={i,en:0,ans:[],ord:STORIES[i].q.map(q=>shuffle(q[2].map((_,k)=>k)))};if(view==='read')route();else show('read');scrollTo(0,0)}
+const face=(n)=>PX.sym&&PX.sym[n+'-light']?`<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#e-${n}-light"/></svg>`:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="var(--line)"/></svg>';
+function renderStory(){const s=STORIES[RD.i];
+ $('#rdw').innerHTML=`<div class="rd${PR.py===0?' nopy':''}${RD.en?' eng':''}"><div class="lbar"><button class="ib" data-r="leave" aria-label="Back to all the stories">${IC.x}</button><div class="lmeta"><b class="zh" style="font-family:var(--zh);font-weight:500">${zhOf(s.zh)}</b><span>${esc(s.en)} · words up to level ${s.lv}</span></div></div>
+ <div class="rd-pics">${s.p.map(k=>scn(k)).join('')}</div>
+ <div class="acts"><button class="btn pri" data-r="play">${IC.say} Listen</button><button class="btn" data-r="py" aria-pressed="${PR.py!==0}">Pinyin</button><button class="btn" data-r="en" aria-pressed="${!!RD.en}">English</button></div>
+ ${s.w?s.s.map((x,i)=>`<div class="rd-l${x[2]?' b':''}">${face(s.w[x[2]])}<div class="rd-b"><p class="rd-t"><span class="rd-s" data-i="${i}">${lineH(x[0])}</span></p><p class="rd-e">${esc(x[1])}</p></div></div>`).join('')
+  :`<p class="rd-t">${s.s.map((x,i)=>`<span class="rd-s" data-i="${i}">${lineH(x[0])}</span>`).join('')}</p><p class="rd-e">${s.s.map(x=>esc(x[1])).join(' ')}</p>`}
+ <p class="mut" style="margin:10px 0 0">Tap any word to see what it means.</p>
+ <div class="rd-q"><h3>Did you follow it?</h3>${s.q.map((q,j)=>`<div class="rd-1" data-j="${j}"><p class="ask">${lineH(q[0],1)}</p><div class="rd-o">${RD.ord[j].map(k=>`<button class="opt" data-k="${k}">${lineH(q[2][k],1)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('')}<div id="rd-end"></div></div></div>`}
+function wordBar(b){const o=$('.rd-wb');if(o)o.remove();const on=b&&b.getAttribute('aria-pressed')!=='true';$$('.rd-w[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));if(!on)return;
+ b.setAttribute('aria-pressed','true');const t=b.dataset.t,[py,en]=tok(t,b.dataset.n);
+ $('.rd').insertAdjacentHTML('beforeend',`<div class="rd-wb" role="status">${picOf(t)}<div><span class="zh">${t}</span><span class="py">${pyH(py)}</span><p>${esc(en)}</p></div><button class="ib" data-r="say" data-t="${t}" aria-label="Listen to ${t}">${IC.say}</button><button class="ib" data-r="shut" aria-label="Close">${IC.x}</button></div>`);hush();say(t,1);
+ const r=b.getBoundingClientRect(),w=$('.rd-wb').getBoundingClientRect();if(r.bottom>w.top-8)scrollBy({top:r.bottom-w.top+24,behavior:rm?'auto':'smooth'})}
+/* read the whole text aloud, one sentence at a time, marking the sentence being spoken */
+let RA=0;
+function hush(){if(!RA)return;RA=0;try{speechSynthesis.cancel()}catch(e){}$$('.rd-s.on').forEach(x=>x.classList.remove('on'));const b=$('[data-r=play]');if(b)b.innerHTML=`${IC.say} Listen`}
+function readAloud(){if(RA)return hush();const v=voices.find(v=>/^zh[-_]CN/i.test(v.lang))||voices.find(v=>/^(zh|cmn)/i.test(v.lang));
+ if(!window.speechSynthesis||(voices.length&&!v))return toast('This device has no Chinese voice installed');
+ speechSynthesis.cancel();const id=RA=Date.now(),L=STORIES[RD.i].s;$('[data-r=play]').innerHTML=`${IC.x} Stop`;
+ L.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(zhOf(x[0]));u.lang='zh-CN';if(v)u.voice=v;u.rate=.75;
+  u.onstart=()=>{if(RA!==id)return;$$('.rd-s').forEach(e=>e.classList.toggle('on',+e.dataset.i===i))};u.onend=u.onerror=()=>{if(RA===id&&i===L.length-1)hush()};speechSynthesis.speak(u)})}
+function answerR(b){const j=+b.closest('.rd-1').dataset.j,s=STORIES[RD.i],q=s.q[j],k=+b.dataset.k,ok=k===q[3];if(RD.ans[j]!=null)return;RD.ans[j]=ok?1:0;
+ $$('.opt',b.closest('.rd-1')).forEach(o=>{o.disabled=true;if(+o.dataset.k===q[3])o.classList.add('ok');else if(o===b)o.classList.add('no')});
+ $('.fb',b.closest('.rd-1')).innerHTML=`<b>${ok?'Yes!':'Not quite.'}</b> <span class="mut">${esc(q[1])}</span>`;bump();
+ if(s.q.every((_,i)=>RD.ans[i]!=null)){const n=RD.ans.reduce((a,x)=>a+x,0);PR.r[s.id]=Math.max(PR.r[s.id]||0,n);save();
+  let nx=STORIES.findIndex((x,i)=>i>RD.i&&PR.r[x.id]==null);if(nx<0)nx=STORIES.findIndex(x=>PR.r[x.id]==null);
+  $('#rd-end').innerHTML=`${streakL().replace('stkl"','stkl" style="justify-content:flex-start;margin-top:22px"')}<div class="acts">${nx<0?'':`<button class="btn pri" data-r="next" data-i="${nx}">Next: ${esc(STORIES[nx].en)} ${IC.next}</button>`}<button class="btn" data-r="leave">All the stories</button></div>`;
+  $('#rd-end').scrollIntoView({behavior:rm?'auto':'smooth',block:'nearest'})}}
+$('#rdw').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.classList.contains('rd-c'))return openStory(+t.dataset.i);
+ if(t.classList.contains('rd-w'))return wordBar(t);if(t.classList.contains('opt'))return answerR(t);const a=t.dataset.r;
+ if(a==='leave'){RD=null;route();scrollTo(0,0)}else if(a==='next')openStory(+t.dataset.i);else if(a==='play')readAloud();else if(a==='say'){hush();say(t.dataset.t)}else if(a==='shut')wordBar();
+ else if(a==='py'){PR.py=PR.py===0?1:0;save();t.setAttribute('aria-pressed',PR.py!==0);$('.rd').classList.toggle('nopy',PR.py===0)}
+ else if(a==='en'){RD.en=RD.en?0:1;t.setAttribute('aria-pressed',!!RD.en);$('.rd').classList.toggle('eng',!!RD.en)}});
+
 /* ----- keys ----- */
 addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;
  if(view==='pictures'){if(e.key==='ArrowRight'){selPic(S.p+1)}else if(e.key==='ArrowLeft'){selPic(S.p-1)}}
  else if(view==='cards'&&FC){const k=e.key,b=document.activeElement?.tagName==='BUTTON';if(k==='Escape')leaveFc();else if(FC.over)return;else if(!FC.flip&&(k===' '||k==='Enter')&&!b){e.preventDefault();flipFc()}else if(FC.flip&&(k==='ArrowRight'||k==='2'))grade(1);else if(FC.flip&&(k==='ArrowLeft'||k==='1'))grade(0)}
+ else if(view==='read'&&RD){if(e.key==='Escape'){if($('.rd-wb'))wordBar();else{RD=null;route();scrollTo(0,0)}}}
  else if(view==='practise'&&Q){if(/^[1-4]$/.test(e.key))answer(+e.key-1);else if(e.key==='Enter'&&Q.done&&document.activeElement===document.body)newQ()}
  else if(view==='lesson'&&LS){const k=e.key,onBtn=document.activeElement?.tagName==='BUTTON';
   if(LS.ph==='quiz'&&/^[1-4]$/.test(k))answerL(+k-1);
@@ -1620,7 +1808,7 @@ addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||e.m
   else if(k==='ArrowLeft')back();else if(k==='Escape')leaveLesson()}});
 
 /* ----- reset (two taps, as pop-up confirms are blocked here) ----- */
-$('#reset').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.arm){PR=PR0();LS=null;FC=null;S.lv=-1;save();refresh();b.textContent='Progress reset';delete b.dataset.arm}else{b.dataset.arm=1;b.textContent='Tap again to clear everything';setTimeout(()=>{delete b.dataset.arm;b.textContent='Reset my progress'},4000)}});
+$('#reset').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.arm){PR=PR0();LS=null;FC=null;RD=null;S.lv=-1;save();refresh();b.textContent='Progress reset';delete b.dataset.arm}else{b.dataset.arm=1;b.textContent='Tap again to clear everything';setTimeout(()=>{delete b.dataset.arm;b.textContent='Reset my progress'},4000)}});
 
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 addEventListener('claude:export',e=>e.detail.setRows('#wgrid',WORDS.map(w=>({Characters:w[0],Pinyin:pyJ(w[1]),English:w[2],Topic:TOP[w[3]],Level:LV[w[0]]+1,Learned:known(w[0])?'yes':''}))));
