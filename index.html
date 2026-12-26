@@ -425,6 +425,20 @@ body.focus>header,body.focus>footer{display:none}
 .fca .one{grid-column:1/-1}
 .fca .yes{background:#1f7a43;border-color:#1f7a43;color:#fff}
 
+/* pinyin switch */
+.hd{position:relative}
+.pysw{position:absolute;top:0;right:max(16px,4vw,env(safe-area-inset-right,0px));min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #fff;background:#fff;color:#a3231a;font-weight:800;cursor:pointer}
+.pysw::after{content:' on'}
+.pysw[aria-pressed=false]{background:none;color:#fff}
+.pysw[aria-pressed=false]::after{content:' off'}
+.pyb{font-weight:800;font-size:15px}
+.pyb{position:relative;flex:none}
+.pyb[aria-pressed=false]{color:var(--mut)}
+.pyb[aria-pressed=false]::after{content:'';position:absolute;left:3px;right:3px;top:50%;height:2.5px;margin-top:-1px;border-radius:2px;background:var(--red);transform:rotate(-45deg);box-shadow:0 0 0 1.5px var(--card)}
+.nopy .pyh:not(.pk){background:color-mix(in srgb,var(--ink) 18%,var(--card));border-radius:.4em;cursor:pointer;user-select:none;-webkit-user-select:none}
+.nopy .pyh:not(.pk) span{color:transparent}
+.nopy .card .lb .py,.nopy .wc .py{display:none}
+
 /* reading */
 .rd-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:24px}
 .rd-c{position:relative;display:flex;flex-direction:column;padding:0 0 14px;overflow:hidden;border-radius:20px;border:1.5px solid var(--line);background:var(--card);text-align:left;cursor:pointer}
@@ -515,6 +529,9 @@ body.focus>header,body.focus>footer{display:none}
 .fcm{padding:6px 12px;font-size:21px}
 .fca{margin-top:14px}
 }
+@media (max-width:760px){.pysw{padding:0 12px;font-size:14px;min-height:40px;top:-3px}}
+@media (max-width:379px){h1{font-size:28px}.pysw{padding:0 10px;font-size:13px}.lbar{gap:8px}.lbar .ib{width:40px;height:40px;font-size:14px}.lbar .btn{padding:0 10px;font-size:14px}.lmeta b{font-size:16px}.lmeta span{font-size:12.5px;white-space:nowrap}}
+@media (max-width:349px){h1{font-size:26px}.pysw{padding:0 8px;font-size:12.5px}}
 @media (max-width:359px){.prog{gap:14px}.pb{font-size:12px}.pb div{white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.ill,#toast,.eq,.rvx,.lprog i,.fcin,.fcard.fly,.fcard.back,.pile .pk{transition:none}.fcard,.mini .got i,.nb.cur::before,.qres.got,.qsum .qrr .scn,.bigstars .on{animation:none}.confetti{display:none}}
 </style>
@@ -522,6 +539,7 @@ body.focus>header,body.focus>footer{display:none}
 <body>
 <header>
   <div class="wrap hd">
+    <button class="pysw" data-py aria-label="Pinyin" aria-pressed="true">Pinyin</button>
     <div>
       <h1>HSK 1 in pictures</h1>
       <p class="lede">Every Chinese character started life as a picture. Follow the path through 18 short levels, from 32 pictures to all 149 HSK 1 words.</p>
@@ -1196,7 +1214,9 @@ const TM={ā:1,á:2,ǎ:3,à:4,ē:1,é:2,ě:3,è:4,ī:1,í:2,ǐ:3,ì:4,ō:1,ó:2,
 const tone=s=>{for(const ch of s.toLowerCase())if(TM[ch])return TM[ch];return 5};
 const apos=(s,i)=>i&&/^[aeoāáǎàēéěèōóǒò]/i.test(s)?'’':'';
 const pyJ=p=>p.split(' ').map((s,i)=>apos(s,i)+s).join('');
-const pyH=p=>p.split(' ').map((s,i)=>`<span class="t${tone(s)}">${apos(s,i)}${s}</span>`).join('');
+/* pyT: pinyin that always shows (answers, a word you tapped). pyH: pinyin the switch can cover */
+const pyT=p=>p.split(' ').map((s,i)=>`<span class="t${tone(s)}">${apos(s,i)}${s}</span>`).join('');
+const pyH=p=>`<span class="pyh">${pyT(p)}</span>`;
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/’/g,'').toLowerCase();
 const sv=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const IC={say:sv('<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'),
@@ -1258,8 +1278,10 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 
 /* ---------- progress, kept in this browser ---------- */
 /* k known, s right/wrong tallies, lv levels, d answers per day, c flash cards as [pile, day due], fd which side comes first, r stories read, py 0 hides pinyin */
+const pyB=()=>`<button class="ib pyb" data-py aria-label="Pinyin" aria-pressed="${PR.py!==0}">pīn</button>`;
 const KEY='hsk1-pictures-v1';const PR0=()=>({k:{},s:{},lv:{},d:{},c:{},r:{}});let PR=PR0();
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.k)PR={k:j.k,s:j.s||{},lv:j.lv||{},d:j.d||{},c:j.c||{},r:j.r||{},py:j.py,fd:j.fd,snd:j.snd}}catch(e){}
+if(PR.py===0){document.body.classList.add('nopy');$('.pysw').setAttribute('aria-pressed','false')}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(PR))}catch(e){}};
 const known=k=>!!PR.k[k];
 function setKnown(k,v){if(v)PR.k[k]=1;else delete PR.k[k];save();refresh()}
@@ -1406,13 +1428,13 @@ function newQ(){QW=null;const m=S.mode==='mix'?pick(['pic','char','word','py','p
   else q={m,key:b.c,ans:b.en,opts:opts(BLOCKS.map(x=>x.en),b.en),say:b.c==='宀'||b.c==='艹'?b.py:b.c,prompt:`<div class="qp">${ill(b.c)}</div>`,ask:'What does this picture mean?',rev:`<p class="bigpy"><span class="zh" style="color:var(--ink)">${b.c}</span> ${pyH(b.py)}</p><p>${b.s}</p>`}}
  else if(m==='char'){const c=pw(PL(CHL,x=>x,'chars'),x=>x);q={m,key:c,ans:G[c][1],opts:opts(CHL.map(x=>G[x][1]),G[c][1]),say:c,prompt:`<div class="qp"><p class="qzh zh">${c}</p></div>`,ask:'What does this character mean?',rev:revH(c in BI?'':c,pyH(G[c][0]))}}
  else if(m==='word'){const w=pw(PL(WORDS,x=>x[0]),x=>x[0]);const same=WORDS.filter(x=>x[0].length===w[0].length).map(x=>x[0]);q={m,key:w[0],ans:w[0],zh:1,opts:opts(same.length>3?same:WORDS.map(x=>x[0]),w[0],k=>wrd(k)[2]),say:w[0],prompt:enP(w),ask:'Which characters mean this?',rev:`<p class="bigpy">${pyH(w[1])}</p>`}}
- else if(m==='py'){const w=pw(PL(WORDS,x=>x[0]),x=>x[0]);const n=w[1].split(' ').length;q={m,key:w[0],ans:w[1],py:1,opts:opts(WORDS.filter(x=>x[1].split(' ').length===n).map(x=>x[1]),w[1]),say:w[0],prompt:`<div class="qp"><p class="qzh zh${w[0].length>2?' sm':''}">${w[0]}</p></div>`,ask:'How do you say it?',rev:revH(w[0],pyH(w[1]),esc(w[2]))}}
+ else if(m==='py'){const w=pw(PL(WORDS,x=>x[0]),x=>x[0]);const n=w[1].split(' ').length;q={m,key:w[0],ans:w[1],py:1,opts:opts(WORDS.filter(x=>x[1].split(' ').length===n).map(x=>x[1]),w[1]),say:w[0],prompt:`<div class="qp"><p class="qzh zh${w[0].length>2?' sm':''}">${w[0]}</p></div>`,ask:'How do you say it?',rev:revH(w[0],pyT(w[1]),esc(w[2]))}}
  else{const items=BLOCKS.filter(b=>!'宀艹'.includes(b.c)).map(b=>[b.c,b.py,b.en]).concat(WORDS.filter(w=>w[0].length===1&&!(w[0] in BI)).map(w=>[w[0],w[1],w[2]]));const it=pw(PL(items,x=>x[0],'chars'),x=>x[0]);q={m:'write',key:it[0],c:it[0],py:it[1],en:it[2],say:it[0]}}
  Q=q;renderQ()}
 function renderQ(){const q=Q,el=$('#qcard');
  $('#modes').innerHTML=MODES.map(([k,l])=>`<button class="chip" data-m="${k}" aria-pressed="${S.mode===k}">${l}</button>`).join('');
  if(q.m==='write'){el.innerHTML=`<div class="qp" id="qw"></div><div><p class="ask">Write it</p><p class="qen2">${esc(q.en)}</p><p class="bigpy">${pyH(q.py)}</p><p class="mut">Draw each stroke in order on the square. After two misses, the next stroke flashes as a hint.</p><div class="acts"><button class="btn" data-q="show">${IC.play} Show me</button><button class="btn" data-q="say">${IC.say} Listen</button><button class="btn pri" data-q="next" id="qnext">Next ${IC.next}</button></div><div class="fb" id="fb" aria-live="polite"></div></div>`;startQW()}
- else el.innerHTML=`${q.prompt}<div><p class="ask">${q.ask}</p><div class="opts">${q.opts.map((o,i)=>`<button class="opt${q.zh?' zh':''}" data-o="${i}"><span class="k">${i+1}</span>${q.py?pyH(o):esc(o)}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"></div><div class="acts"><button class="btn" data-q="say" hidden id="qsay">${IC.say} Listen</button><button class="btn pri" data-q="next" id="qnext" hidden>Next ${IC.next}</button></div></div>`;
+ else el.innerHTML=`${q.prompt}<div><p class="ask">${q.ask}</p><div class="opts">${q.opts.map((o,i)=>`<button class="opt${q.zh?' zh':''}" data-o="${i}"><span class="k">${i+1}</span>${q.py?pyT(o):esc(o)}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"></div><div class="acts"><button class="btn" data-q="say" hidden id="qsay">${IC.say} Listen</button><button class="btn pri" data-q="next" id="qnext" hidden>Next ${IC.next}</button></div></div>`;
  renderScore()}
 function startQW(){const box=$('#qw');QW=mkW(box,Q.c,box.clientWidth);if(!QW){box.innerHTML=glyph(Q.c);$('#fb').textContent='Tracing needs the Hanzi Writer script, which didn’t load.';return}
  QW.quiz({showHintAfterMisses:2,onComplete:s=>{const ok=s.totalMistakes<=2;if(!Q.done){Q.done=1;record(Q.key,ok)}$('#fb').innerHTML=ok?`<b>Well written!</b> ${s.totalMistakes?`${s.totalMistakes} slip${s.totalMistakes>1?'s':''}.`:'No slips at all.'}`:`<b>Done.</b> ${s.totalMistakes} slips: watch “Show me”, then try the next one.`}})}
@@ -1501,7 +1523,7 @@ $('#cont').addEventListener('click',()=>{const c=curLevel();if(c<LEVELS.length)s
 /* ----- a lesson: learn the cards, then pass the check ----- */
 let LS=null;
 const toTop=()=>{if(scrollY>0)scrollTo({top:0,behavior:rm?'auto':'smooth'})};
-function shell(){$('#lsn').innerHTML=`<div class="lbar"><button class="ib" data-l="leave" aria-label="Leave the lesson">${IC.x}</button><div class="lmeta"><b></b><span></span></div><button class="ib" data-l="snd"></button></div><div class="lprog" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100"><i></i></div><div id="lbody"></div>`}
+function shell(){$('#lsn').innerHTML=`<div class="lbar"><button class="ib" data-l="leave" aria-label="Leave the lesson">${IC.x}</button><div class="lmeta"><b></b><span></span></div>${pyB()}<button class="ib" data-l="snd"></button></div><div class="lprog" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100"><i></i></div><div id="lbody"></div>`}
 function setMeta(meta,pr){$('#lsn .lmeta span').textContent=meta;const b=$('#lsn .lprog');b.setAttribute('aria-valuenow',Math.round(pr*100));$('i',b).style.width=pr*100+'%'}
 function startLesson(i,ph,test){LS={i,ph:'learn',st:0,on:0,test:!!test||!isOpen(i)};if(ph==='quiz')initCheck();S.lv=i;shell();show('lesson');renderLesson();scrollTo(0,0)}
 function leaveLesson(){LS=null;S.lv=-1;S.ph='';show('path')}
@@ -1542,7 +1564,7 @@ function lq(it,i,av){const seen=LEVELS.slice(0,i+1).flatMap(l=>l.items),sk=t=>se
    :m==='wp'?{ans:w[0],pc:1,opts:optsP(conP(sk('w'),w[0]),conP([...CONC],w[0]),w[0],k=>wrd(k)[2]),prompt:ch(w[0],n>2),ask:'Which picture shows this word?'}
    :m==='py'?{ans:w[1],py:1,opts:optsP(sameS(sw),sameS(WORDS),w[1]),prompt:ch(w[0],n>2),ask:'How do you say it?'}
    :{ans:w[2],opts:optsP(sw.map(x=>x[2]),WORDS.map(x=>x[2]),w[2]),prompt:ch(w[0],n>2),ask:'What does it mean?'};
-  q.rev=revH(m==='py'||m==='wm'?w[0]:'',`<span class="zh" style="color:var(--ink)">${w[0]}</span> ${pyH(w[1])}`,esc(w[2]));q.say=w[0]}
+  q.rev=revH(m==='py'||m==='wm'?w[0]:'',`<span class="zh" style="color:var(--ink)">${w[0]}</span> ${(m==='py'?pyT:pyH)(w[1])}`,esc(w[2]));q.say=w[0]}
  q.m=m;q.key=it.k;return q}
 function initCheck(){const i=LS.i;let list=LEVELS[i].items.map(x=>({...x}));
  if(!LS.test&&i>0){const prev=LEVELS.slice(0,i).flatMap(l=>l.items);
@@ -1554,7 +1576,7 @@ function renderLesson(){if(!LS)return;if(!$('#lbody'))shell();const L=LEVELS[LS.
  else if(LS.ph==='learn'){setMeta('Ready for the check',1);const nq=n+(LS.i>0?Math.min(3,LEVELS.slice(0,LS.i).flatMap(l=>l.items).length):0);
   el.innerHTML=`<div class="ready"><div class="pv">${pvH(L)}</div><h2>Ready for the check?</h2><p>You’ve seen all ${n} cards. Now answer ${nq} quick questions. Get 80% right first time to finish the level${LEVELS[LS.i+1]?` and open level ${LS.i+2}`:''}.</p>${LS.i>0?'<p class="mut">A few questions come from earlier levels, to keep them fresh.</p>':''}</div>`+navH(true,`Start the check ${IC.next}`)}
  else if(LS.ph==='quiz'){const q=LS.cq,it=LS.list[LS.pos];setMeta(`${LS.test?'Test out':'Check'} · question ${LS.pos+1} of ${LS.list.length}`,LS.pos/LS.list.length);
-  el.innerHTML=`<div class="qcard lq">${q.prompt}<div>${it.rv?'<span class="tag">From an earlier level</span>':it.again?'<span class="tag">One more try</span>':''}<p class="ask">${q.ask}</p><div class="opts${q.pc?' pics':''}">${q.opts.map((o,k)=>`<button class="opt${q.zh?' zh':''}" data-o="${k}"><span class="k">${k+1}</span>${q.pc?scn(o,wrd(o)[2]):q.py?pyH(o):esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div></div>
+  el.innerHTML=`<div class="qcard lq">${q.prompt}<div>${it.rv?'<span class="tag">From an earlier level</span>':it.again?'<span class="tag">One more try</span>':''}<p class="ask">${q.ask}</p><div class="opts${q.pc?' pics':''}">${q.opts.map((o,k)=>`<button class="opt${q.zh?' zh':''}" data-o="${k}"><span class="k">${k+1}</span>${q.pc?scn(o,wrd(o)[2]):q.py?pyT(o):esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div></div>
   <div class="lnav"><span class="hint">Pick an answer${kbd?', or press 1 to 4':''}</span><button class="btn pri" data-l="next" hidden>Next ${IC.next}</button></div>`}
  else{setMeta('Results',1);el.innerHTML=resH()}
  const pb=$('#lbody [data-l=go]');if(pb&&LS.ph==='learn')pb.focus({preventScroll:true});
@@ -1633,7 +1655,7 @@ const fcPic=k=>ITEM[k].t==='p'?`<span class="scn sq">${ill(k)}</span>`:scn(k);
 const fcPy=k=>{const it=ITEM[k];return pyH(it.t==='p'?blk(k).py:it.t==='c'?G[k][0]:wrd(k)[1])};
 const upTo=(b,ok)=>ok?Math.min(LRN,b+1):b===LRN?1:b;
 function renderFc(got){const k=FC.q[FC.pos],b=PR.c[k][0],n=[...k].length,zh=PR.fd!=='en',en=esc(meanOf(k)),pr=FC.pos/FC.q.length,y=upTo(b,1),no=upTo(b,0);
- $('#fcw').innerHTML=`<div class="fcs"><div class="lbar"><button class="ib" data-f="leave" aria-label="Stop and go back to the piles">${IC.x}</button><div class="lmeta"><b>${FC.b?PN[FC.b]:'Flash cards'}</b><span>Card ${FC.pos+1} of ${FC.q.length}</span></div>${FC.hist.length?`<button class="btn" data-f="undo">Undo</button>`:''}<button class="ib" data-f="snd" aria-label="${sndOn()?'Sound on: tap to stop playing sounds by themselves':'Sound off: tap to play sounds by themselves'}">${sndOn()?IC.say:IC.mute}</button></div>
+ $('#fcw').innerHTML=`<div class="fcs"><div class="lbar"><button class="ib" data-f="leave" aria-label="Stop and go back to the piles">${IC.x}</button><div class="lmeta"><b>${FC.b?PN[FC.b]:'Flash cards'}</b><span>Card ${FC.pos+1} of ${FC.q.length}</span></div>${FC.hist.length?`<button class="btn" data-f="undo">Undo</button>`:''}${pyB()}<button class="ib" data-f="snd" aria-label="${sndOn()?'Sound on: tap to stop playing sounds by themselves':'Sound off: tap to play sounds by themselves'}">${sndOn()?IC.say:IC.mute}</button></div>
  <div class="lprog" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pr*100)}"><i style="width:${pr*100}%"></i></div>
  <div class="mini">${[1,2,3,4,5].map(i=>`<div class="${i===b?'at':''}${i===got?' got':''}" style="--pc:${PCL[i]}"><i>${inPile(i).length}</i><span>${PN[i]}</span></div>`).join('')}</div>
  <div class="fcard${FC.flip?' on':''}" id="fcard"><span class="stp y">Got it</span><span class="stp n">Not yet</span><div class="fcin">
@@ -1753,7 +1775,7 @@ function tok(t,next){let e=XT[t]||(t in WI?[wrd(t)[1],wrd(t)[2]]:t in BI?[blk(t)
 const zhOf=x=>x.replace(/ /g,'');
 /* words as tappable buttons (or plain, inside an answer), with punctuation kept on the same line as its word */
 function lineH(x,plain){const a=x.split(' ');let h='',pre='';a.forEach((t,i)=>{if(PCT.test(t)){if(t==='“')pre='“';return}
- const nx=a[i+1]&&!PCT.test(a[i+1])?a[i+1]:'',py=`<span class="rd-p">${pyH(tok(t,nx)[0])}</span>${t}`;let post='';for(let j=i+1;j<a.length&&PCT.test(a[j])&&a[j]!=='“';j++)post+=a[j];
+ const nx=a[i+1]&&!PCT.test(a[i+1])?a[i+1]:'',py=`<span class="rd-p">${pyT(tok(t,nx)[0])}</span>${t}`;let post='';for(let j=i+1;j<a.length&&PCT.test(a[j])&&a[j]!=='“';j++)post+=a[j];
  h+=`<span class="rd-u">${pre&&`<i>${pre}</i>`}${plain?`<span class="rd-x">${py}</span>`:`<button class="rd-w" data-t="${t}" data-n="${nx}" aria-pressed="false">${py}</button>`}${post&&`<i>${post}</i>`}</span>`;pre=''});return h}
 let RD=null;
 const ready=s=>done(s.lv-1);
@@ -1764,16 +1786,16 @@ function renderRead(){if(RD)return renderStory();const nr=STORIES.filter(s=>PR.r
 function openStory(i){RD={i,en:0,ans:[],ord:STORIES[i].q.map(q=>shuffle(q[2].map((_,k)=>k)))};if(view==='read')route();else show('read');scrollTo(0,0)}
 const face=(n)=>PX.sym&&PX.sym[n+'-light']?`<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#e-${n}-light"/></svg>`:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="var(--line)"/></svg>';
 function renderStory(){const s=STORIES[RD.i];
- $('#rdw').innerHTML=`<div class="rd${PR.py===0?' nopy':''}${RD.en?' eng':''}"><div class="lbar"><button class="ib" data-r="leave" aria-label="Back to all the stories">${IC.x}</button><div class="lmeta"><b class="zh" style="font-family:var(--zh);font-weight:500">${zhOf(s.zh)}</b><span>${esc(s.en)} · words up to level ${s.lv}</span></div></div>
+ $('#rdw').innerHTML=`<div class="rd${RD.en?' eng':''}"><div class="lbar"><button class="ib" data-r="leave" aria-label="Back to all the stories">${IC.x}</button><div class="lmeta"><b class="zh" style="font-family:var(--zh);font-weight:500">${zhOf(s.zh)}</b><span>${esc(s.en)} · words up to level ${s.lv}</span></div></div>
  <div class="rd-pics">${s.p.map(k=>scn(k)).join('')}</div>
- <div class="acts"><button class="btn pri" data-r="play">${IC.say} Listen</button><button class="btn" data-r="py" aria-pressed="${PR.py!==0}">Pinyin</button><button class="btn" data-r="en" aria-pressed="${!!RD.en}">English</button></div>
+ <div class="acts"><button class="btn pri" data-r="play">${IC.say} Listen</button><button class="btn" data-py aria-pressed="${PR.py!==0}">Pinyin</button><button class="btn" data-r="en" aria-pressed="${!!RD.en}">English</button></div>
  ${s.w?s.s.map((x,i)=>`<div class="rd-l${x[2]?' b':''}">${face(s.w[x[2]])}<div class="rd-b"><p class="rd-t"><span class="rd-s" data-i="${i}">${lineH(x[0])}</span></p><p class="rd-e">${esc(x[1])}</p></div></div>`).join('')
   :`<p class="rd-t">${s.s.map((x,i)=>`<span class="rd-s" data-i="${i}">${lineH(x[0])}</span>`).join('')}</p><p class="rd-e">${s.s.map(x=>esc(x[1])).join(' ')}</p>`}
  <p class="mut" style="margin:10px 0 0">Tap any word to see what it means.</p>
  <div class="rd-q"><h3>Did you follow it?</h3>${s.q.map((q,j)=>`<div class="rd-1" data-j="${j}"><p class="ask">${lineH(q[0],1)}</p><div class="rd-o">${RD.ord[j].map(k=>`<button class="opt" data-k="${k}">${lineH(q[2][k],1)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('')}<div id="rd-end"></div></div></div>`}
 function wordBar(b){const o=$('.rd-wb');if(o)o.remove();const on=b&&b.getAttribute('aria-pressed')!=='true';$$('.rd-w[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));if(!on)return;
  b.setAttribute('aria-pressed','true');const t=b.dataset.t,[py,en]=tok(t,b.dataset.n);
- $('.rd').insertAdjacentHTML('beforeend',`<div class="rd-wb" role="status">${picOf(t)}<div><span class="zh">${t}</span><span class="py">${pyH(py)}</span><p>${esc(en)}</p></div><button class="ib" data-r="say" data-t="${t}" aria-label="Listen to ${t}">${IC.say}</button><button class="ib" data-r="shut" aria-label="Close">${IC.x}</button></div>`);hush();say(t,1);
+ $('.rd').insertAdjacentHTML('beforeend',`<div class="rd-wb" role="status">${picOf(t)}<div><span class="zh">${t}</span><span class="py">${pyT(py)}</span><p>${esc(en)}</p></div><button class="ib" data-r="say" data-t="${t}" aria-label="Listen to ${t}">${IC.say}</button><button class="ib" data-r="shut" aria-label="Close">${IC.x}</button></div>`);hush();say(t,1);
  const r=b.getBoundingClientRect(),w=$('.rd-wb').getBoundingClientRect();if(r.bottom>w.top-8)scrollBy({top:r.bottom-w.top+24,behavior:rm?'auto':'smooth'})}
 /* read the whole text aloud, one sentence at a time, marking the sentence being spoken */
 let RA=0;
@@ -1793,7 +1815,6 @@ function answerR(b){const j=+b.closest('.rd-1').dataset.j,s=STORIES[RD.i],q=s.q[
 $('#rdw').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.classList.contains('rd-c'))return openStory(+t.dataset.i);
  if(t.classList.contains('rd-w'))return wordBar(t);if(t.classList.contains('opt'))return answerR(t);const a=t.dataset.r;
  if(a==='leave'){RD=null;route();scrollTo(0,0)}else if(a==='next')openStory(+t.dataset.i);else if(a==='play')readAloud();else if(a==='say'){hush();say(t.dataset.t)}else if(a==='shut')wordBar();
- else if(a==='py'){PR.py=PR.py===0?1:0;save();t.setAttribute('aria-pressed',PR.py!==0);$('.rd').classList.toggle('nopy',PR.py===0)}
  else if(a==='en'){RD.en=RD.en?0:1;t.setAttribute('aria-pressed',!!RD.en);$('.rd').classList.toggle('eng',!!RD.en)}});
 
 /* ----- keys ----- */
@@ -1807,8 +1828,13 @@ addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||e.m
   else if(LS.ph!=='done'&&(k==='ArrowRight'||(k==='Enter'&&!onBtn))){e.preventDefault();go()}
   else if(k==='ArrowLeft')back();else if(k==='Escape')leaveLesson()}});
 
+/* ----- the pinyin switch: one setting for the whole app; a covered word can be tapped to peek ----- */
+function setPy(){const on=PR.py!==0;document.body.classList.toggle('nopy',!on);$$('[data-py]').forEach(b=>b.setAttribute('aria-pressed',on))}
+document.addEventListener('click',e=>{if(e.target.closest('[data-py]')){PR.py=PR.py===0?1:0;save();setPy();$$('.pyh.pk').forEach(x=>x.classList.remove('pk'));if(!RD)toast(PR.py?'Pinyin shown':'Pinyin covered. Tap a grey bar to peek.');return}
+ const x=e.target.closest('.pyh');if(x&&PR.py===0&&!x.classList.contains('pk')){x.classList.add('pk');e.stopPropagation();e.preventDefault()}},true);
+
 /* ----- reset (two taps, as pop-up confirms are blocked here) ----- */
-$('#reset').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.arm){PR=PR0();LS=null;FC=null;RD=null;S.lv=-1;save();refresh();b.textContent='Progress reset';delete b.dataset.arm}else{b.dataset.arm=1;b.textContent='Tap again to clear everything';setTimeout(()=>{delete b.dataset.arm;b.textContent='Reset my progress'},4000)}});
+$('#reset').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.arm){PR=PR0();LS=null;FC=null;RD=null;S.lv=-1;save();setPy();refresh();b.textContent='Progress reset';delete b.dataset.arm}else{b.dataset.arm=1;b.textContent='Tap again to clear everything';setTimeout(()=>{delete b.dataset.arm;b.textContent='Reset my progress'},4000)}});
 
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 addEventListener('claude:export',e=>e.detail.setRows('#wgrid',WORDS.map(w=>({Characters:w[0],Pinyin:pyJ(w[1]),English:w[2],Topic:TOP[w[3]],Level:LV[w[0]]+1,Learned:known(w[0])?'yes':''}))));

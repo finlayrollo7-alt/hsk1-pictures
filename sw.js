@@ -1,5 +1,5 @@
 /* HSK 1 in pictures: keeps the whole app on the device so it works offline */
-const CACHE='hsk1-29b0973609';
+const CACHE='hsk1-43d21ef052';
 const FILES=["./", "index.html", "chars.json", "pics.json", "hanzi-writer.min.js", "manifest.webmanifest", "LICENSES.txt", "fonts/fredoka-latin-500-normal.woff2", "fonts/fredoka-latin-600-normal.woff2", "fonts/fredoka-latin-ext-500-normal.woff2", "fonts/fredoka-latin-ext-600-normal.woff2", "fonts/noto-sans-sc-500-punct.woff2", "fonts/noto-sans-sc-500-subset.woff2", "fonts/nunito-sans-latin-400-normal.woff2", "fonts/nunito-sans-latin-600-normal.woff2", "fonts/nunito-sans-latin-700-normal.woff2", "fonts/nunito-sans-latin-800-normal.woff2", "fonts/nunito-sans-latin-ext-400-normal.woff2", "fonts/nunito-sans-latin-ext-600-normal.woff2", "fonts/nunito-sans-latin-ext-700-normal.woff2", "fonts/nunito-sans-latin-ext-800-normal.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-32.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/icon.svg"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
